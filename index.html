@@ -18,7 +18,7 @@
 --pri:light-dark(#1749d6,#5b8cff);--pri2:light-dark(#0b3bc4,#3f74f5);--shadow:0 6px 24px light-dark(rgb(40 50 120/.08),rgb(0 0 0/.35));
 --g:light-dark(#16a34a,#4ade80);--gt:light-dark(#dcf6e8,#173326);--b:light-dark(#2f63e0,#7aa2ff);--bt:light-dark(#e2eafc,#1b2648);
 --o:light-dark(#ec6a1c,#ff9a56);--ot:light-dark(#ffe8da,#3d2416);--p:light-dark(#7442d8,#b08cff);--pt:light-dark(#ece4fc,#2a2045);
---r:light-dark(#dc2626,#f87171)}
+--r:light-dark(#dc2626,#f87171);--rt:light-dark(#fde6e6,#3a1c1f);--y:light-dark(#9a6a00,#facc15);--yt:light-dark(#fdf3cf,#352d12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--ink);font:16px/1.55 Prompt,system-ui,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
@@ -119,6 +119,30 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
 #view img{max-width:100%;max-height:78vh;object-fit:contain}
 #view .vb{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 12px}
 #view .btn{background:#222;color:#fff;border-color:#444}
+/* shift schedule */
+.shh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.shh h2{margin:0 8px;font-size:clamp(20px,2.4vw,26px);font-weight:600;min-width:9em}
+.shh .ib{width:44px;padding:0;font-size:20px}
+.shh select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;margin-left:auto}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:13px}
+.leg span{padding:3px 12px;border-radius:99px;background:var(--t);color:var(--c);font-weight:500}
+.s-day{--c:var(--b);--t:var(--bt)}.s-night{--c:var(--g);--t:var(--gt)}.s-sb{--c:var(--y);--t:var(--yt)}.s-off{--c:var(--r);--t:var(--rt)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{text-align:center;font-weight:600;font-size:13px;color:var(--mut);padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+.day{background:var(--card);border-radius:14px;box-shadow:0 2px 10px light-dark(rgb(40 50 120/.07),rgb(0 0 0/.3));padding:8px;display:grid;gap:4px;align-content:start;border:2px solid transparent;min-height:150px}
+.day[data-d]{cursor:pointer}.day[data-d]:hover{border-color:var(--line)}
+.day.out{background:light-dark(rgb(255 255 255/.4),rgb(30 32 48/.4));box-shadow:none;color:var(--mut)}
+.day.today{border-color:var(--pri)}
+.dh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.dh b{font-size:20px;font-weight:600}
+.dh .wdn{display:none;color:var(--mut);font-size:14px}
+.dh .tg{margin-left:auto;font-size:11px;border-radius:6px;padding:0 6px;background:var(--pri);color:#fff}
+.dh .tg.ed{background:var(--pt);color:var(--p)}
+.sr{background:var(--t);border-radius:8px;padding:3px 8px;font-size:13px;line-height:1.35;overflow-wrap:break-word;display:flex;flex-wrap:wrap;column-gap:5px}
+.sr .sp{color:var(--c);font-weight:600;white-space:nowrap}
+.sr .un{color:var(--mut);font-style:italic}
+.sr mark{background:var(--pri);color:#fff;border-radius:4px;padding:0 3px}
+.shn{font-size:13px;color:var(--mut);margin:12px 0 0;padding-left:1.2em}
+@media(max-width:900px){.cal{grid-template-columns:1fr}.wd,.day.out{display:none}.day{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.dh{grid-column:1/-1}.dh .wdn{display:inline}}
 [hidden]{display:none!important}
 @media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
@@ -154,6 +178,7 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
   <button class="nb" data-v="board" data-ta="v_board"><svg class="i"><use href="#i-home"/></svg></button>
   <button class="nb" data-v="list" data-ta="v_list"><svg class="i"><use href="#i-list"/></svg></button>
   <button class="nb" data-v="stats" data-ta="v_stats"><svg class="i"><use href="#i-chart"/></svg></button>
+  <button class="nb" data-v="shift" data-ta="v_shift"><svg class="i"><use href="#i-cal"/></svg></button>
   <div class="lang" role="group" aria-label="Language / ภาษา / 语言">
     <button type="button" data-lang="th" lang="th">ไทย</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button>
   </div>
@@ -189,6 +214,7 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
 </section>
 
 <section id="v-stats" hidden></section>
+<section id="v-shift" hidden></section>
 <p class="note" id="note"></p>
 </main>
 </div>
@@ -222,6 +248,22 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
     <span class="msg" id="fmsg" role="status"></span>
     <button type="button" class="btn" id="cancel" data-t="cancel"></button>
     <button type="submit" class="btn pri" id="save" data-t="save"></button>
+  </div>
+</form>
+</dialog>
+
+<dialog id="sdlg">
+<form id="sf">
+  <h2 id="stitle"></h2>
+  <label class="full s-day"><span data-t="sh_l_day"></span><input name="day" data-tp="sh_ph"></label>
+  <label class="full"><span data-t="sh_l_night"></span><input name="night" data-tp="sh_ph"></label>
+  <label class="full"><span data-t="sh_l_sb"></span><input name="sb" data-tp="sh_ph"></label>
+  <label class="full"><span data-t="sh_l_off"></span><input name="off" data-tp="sh_ph"></label>
+  <div class="acts">
+    <button type="button" class="btn" id="sreset" style="margin-right:auto" data-t="sh_reset"></button>
+    <span class="msg" id="smsg" role="status"></span>
+    <button type="button" class="btn" id="scancel" data-t="cancel"></button>
+    <button type="submit" class="btn pri" id="ssave" data-t="save"></button>
   </div>
 </form>
 </dialog>
@@ -262,6 +304,10 @@ r_note:"หมายเหตุ",r_responded:"ตอบกลับ",r_perm:"�
 v_prev:"‹ ก่อนหน้า",v_next:"ถัดไป ›",v_close:"ปิด",v_alt:"รูปภาพหลักฐาน",
 n_default:"คลิกการ์ดหรือแถวเพื่อแก้ไขเคส",n_readonly:"คุณมีสิทธิ์ดูอย่างเดียว · คลิกเพื่อดูรายละเอียด",n_slow:"ยังเชื่อมต่อฐานข้อมูลไม่ได้ ข้อมูลอาจยังไม่อัปเดต",
 i_openInClaude:"เปิดหน้านี้ใน Claude เพื่อบันทึกข้อมูลร่วมกัน",i_signIn:"ต้องลงชื่อเข้าใช้ Claude เพื่อดูและบันทึกเคส",i_loadFail:"โหลดข้อมูลไม่สำเร็จ",
+v_shift:"ตารางกะ",sh_prev:"เดือนก่อน",sh_next:"เดือนถัดไป",sh_today:"วันนี้",sh_all:"ทุกคน",sh_who:"เน้นชื่อพนักงาน",sh_un:"ยังไม่มีคน",sh_edited:"แก้ไขแล้ว",
+sh_l_day:"กะเช้า 09:00–18:00",sh_l_night:"กะดึก 18:00–02:00",sh_l_sb:"สแตนด์บาย 02:00–09:00",sh_l_off:"วันหยุด (OFF)",sh_ph:"ชื่อพนักงาน ถ้าหลายคนคั่นด้วย ,",
+sh_edit:"แก้ไขกะวันที่ {d}",sh_reset:"กลับเป็นกะปกติ",sh_hint:"คลิกวันที่เพื่อแก้ไขกะของวันนั้น",
+sh_n1:"กะ 18:00–02:00 จบตอนตี 2 ของวันถัดไป · สแตนด์บาย 02:00–09:00 นับเป็นของวันที่แสดง",sh_n2:"สแตนด์บายเฉพาะคนที่หยุดวันนั้น · วันอังคารไม่มีสแตนด์บาย",sh_n3:"วันอังคาร: Chaochao ช่วยงาน support/admin ไม่มีวันหยุดหรือสแตนด์บาย",
 c_channel:"ช่องทาง",c_original:"ข้อความต้นฉบับ",c_response:"การตอบกลับ",c_respondedAt:"เวลาตอบกลับ",c_resolution:"วิธีแก้ถาวร",c_images:"จำนวนรูป",
 ST:["รับเรื่องแล้ว","กำลังดำเนินการ","รอการตอบกลับ / รอฝ่ายเทคนิค","แก้ไขเสร็จแล้ว","ปิดเคส"],PRI:["ต่ำ","ปานกลาง","สูง","ด่วนมาก"],
 CAT:["อุปกรณ์ / เครื่องนับคะแนน","ระบบ / การเชื่อมต่อ","ห้องไลฟ์สด / จัดเตรียมห้อง","ซอฟต์แวร์ / แอป","บัญชีผู้ใช้","อื่นๆ"],CH:["WeChat","LINE","โทรศัพท์","อีเมล","แจ้งหน้างาน","อื่นๆ"],loc:"th-TH"},
@@ -286,6 +332,10 @@ r_note:"Note",r_responded:"Replied",r_perm:"Fix",r_pic:"View photo {n}",r_picAlt
 v_prev:"‹ Previous",v_next:"Next ›",v_close:"Close",v_alt:"Evidence photo",
 n_default:"Click a card or row to edit a case",n_readonly:"You have view-only access · click to see details",n_slow:"Can't reach the database yet; data may be out of date",
 i_openInClaude:"Open this page in Claude to share and save records",i_signIn:"Sign in to Claude to view and record cases",i_loadFail:"Couldn't load data",
+v_shift:"Shift schedule",sh_prev:"Previous month",sh_next:"Next month",sh_today:"Today",sh_all:"Everyone",sh_who:"Highlight a person",sh_un:"Unassigned",sh_edited:"Edited",
+sh_l_day:"Day 09:00–18:00",sh_l_night:"Night 18:00–02:00",sh_l_sb:"Standby 02:00–09:00",sh_l_off:"Day off (OFF)",sh_ph:"Names, separated by commas",
+sh_edit:"Edit shifts for {d}",sh_reset:"Back to regular shifts",sh_hint:"Click a date to edit that day's shifts",
+sh_n1:"18:00–02:00 ends the next day · Standby 02:00–09:00 is on the date shown",sh_n2:"Standby only on Day Off · Tuesday: no standby",sh_n3:"Tuesday: Chaochao is available for support/admin; no Day Off or standby assigned",
 c_channel:"Channel",c_original:"Original message",c_response:"Reply",c_respondedAt:"Replied at",c_resolution:"Permanent fix",c_images:"Photos",
 ST:["Received","In progress","Awaiting reply / tech","Resolved","Closed"],PRI:["Low","Medium","High","Urgent"],
 CAT:["Equipment / score counter","System / connection","Live room / room setup","Software / app","User account","Other"],CH:["WeChat","LINE","Phone","Email","On site","Other"],loc:"en-GB"},
@@ -310,6 +360,10 @@ r_note:"备注",r_responded:"回复于",r_perm:"永久方案",r_pic:"查看图�
 v_prev:"‹ 上一张",v_next:"下一张 ›",v_close:"关闭",v_alt:"证据图片",
 n_default:"点击卡片或行可编辑工单",n_readonly:"您只有查看权限 · 点击查看详情",n_slow:"暂时无法连接数据库，数据可能不是最新",
 i_openInClaude:"请在 Claude 中打开此页面以共享和保存记录",i_signIn:"请登录 Claude 以查看和记录工单",i_loadFail:"数据加载失败",
+v_shift:"排班表",sh_prev:"上个月",sh_next:"下个月",sh_today:"今天",sh_all:"所有人",sh_who:"突出显示人员",sh_un:"未安排",sh_edited:"已修改",
+sh_l_day:"白班 09:00–18:00",sh_l_night:"晚班 18:00–02:00",sh_l_sb:"待命 02:00–09:00",sh_l_off:"休息 (OFF)",sh_ph:"人员姓名，多人用逗号分隔",
+sh_edit:"编辑 {d} 的排班",sh_reset:"恢复常规排班",sh_hint:"点击日期可编辑当天排班",
+sh_n1:"18:00–02:00 的班次在次日结束 · 待命 02:00–09:00 算在显示的日期",sh_n2:"仅休息日的人待命 · 周二无待命",sh_n3:"周二：Chaochao 负责支持/行政工作，不安排休息或待命",
 c_channel:"渠道",c_original:"原文",c_response:"回复",c_respondedAt:"回复时间",c_resolution:"永久方案",c_images:"图片数量",
 ST:["已受理","处理中","等待回复 / 等待技术","已解决","已关闭"],PRI:["低","中","高","紧急"],
 CAT:["设备 / 计票器","系统 / 连接","直播间 / 布置直播间","软件 / 应用","用户账号","其他"],CH:["WeChat","LINE","电话","邮件","现场报告","其他"],loc:"zh-CN"}};
@@ -317,7 +371,7 @@ const ST_K=["new","prog","wait","done","closed"],PRI_K=["low","mid","high","urge
 const COLS=[{k:"new",st:["new"],ico:"inbox"},{k:"prog",st:["prog"],ico:"gear"},{k:"wait",st:["wait"],ico:"hour"},{k:"done",st:["done","closed"],ico:"check"}];
 const colOf=s=>(COLS.find(c=>c.st.includes(s))||COLS[0]).k;
 let L="th",V="board";
-try{const s=localStorage.getItem("hd-lang");if(T[s])L=s;const v=localStorage.getItem("hd-view");if(["board","list","stats"].includes(v))V=v}catch(e){}
+try{const s=localStorage.getItem("hd-lang");if(T[s])L=s;const v=localStorage.getItem("hd-view");if(["board","list","stats","shift"].includes(v))V=v}catch(e){}
 const t=(k,v)=>{let s=T[L][k]??T.th[k]??k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
 const tr=(keys,labels,val)=>{const i=keys.indexOf(val);return i<0?(val||""):T[L][labels][i]};
 const stL=v=>tr(ST_K,"ST",v),priL=v=>tr(PRI_K,"PRI",v),catL=v=>tr(CAT_K,"CAT",v),chL=v=>tr(CH_K,"CH",v);
@@ -351,6 +405,7 @@ function applyLang(){
   fillFormSelects();$("vimg").alt=t("v_alt");
   if($("dlg").open){$("ftitle").textContent=editing?`${t("f_edit")} ${editing.code||""}`:t("f_new");$("del").textContent=t("del");renderPics()}
   if($("view").open)paintView();
+  if($("sdlg").open)shTitle();
   render();
 }
 function fillFormSelects(){
@@ -370,8 +425,10 @@ function filtered(){
 }
 function render(){
   document.querySelectorAll(".nb").forEach(b=>b.setAttribute("aria-current",b.dataset.v===V));
-  $("v-board").hidden=V!=="board";$("v-list").hidden=V!=="list";$("v-stats").hidden=V!=="stats";
+  $("v-board").hidden=V!=="board";$("v-list").hidden=V!=="list";$("v-stats").hidden=V!=="stats";$("v-shift").hidden=V!=="shift";
+  document.querySelector(".bar").hidden=document.querySelector(".search").hidden=V==="shift";
   $("fst").hidden=V==="board";$("csv").hidden=!downloads||V!=="list";
+  if(V==="shift"){renderShift();$("note").textContent=note==="n_default"||note==="n_readonly"?(canWrite&&db?t("sh_hint"):""):t(note);return}
   const list=filtered();
   $("info").textContent=items.length?t("info",{n:list.length,m:items.length}):"";
   if(V==="board")renderBoard(list);else if(V==="list")renderList(list);else renderStats(list);
@@ -421,6 +478,72 @@ function renderStats(list){
     ${bars(t("b_asg"),Object.entries(asg).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([a,v])=>[a,v,"p"]))}</div>`;
 }
 ["q","fcat","fpri","fst"].forEach(id=>$(id).addEventListener("input",render));
+
+/* ---------- shift schedule ---------- */
+// Regular weekly pattern (from the December 2026 sheet), by getDay(): [09–18, 18–02, SB 02–09, OFF]
+const SH_K=["day","night","sb","off"],SH_P=["09–18","18–02","SB 02–09","OFF"];
+const SH_DEF={1:["Sound","Chaochao","Toey","Toey"],2:["Toey, Chaochao","Sound","",""],3:["Chaochao","Sound","Toey","Toey"],
+  4:["Toey","Sound","Chaochao","Chaochao"],5:["Chaochao","Toey","Sound","Sound"],6:["Sound","Toey","Chaochao","Chaochao"],0:["Chaochao","Toey","Sound","Sound"]};
+let shifts={},shM=null,shWho="",shEd=null;
+const p2=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const parseYmd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const shOf=d=>{const o=shifts[ymd(d)],def=SH_DEF[d.getDay()];return SH_K.map((k,i)=>o&&typeof o[k]==="string"?o[k]:def[i])};
+const names=s=>String(s||"").split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+function renderShift(){
+  if(!shM){const n=new Date();shM=new Date(n.getFullYear(),n.getMonth(),1)}
+  const y=shM.getFullYear(),m=shM.getMonth(),loc=T[L].loc;
+  const start=new Date(y,m,1-(new Date(y,m,1).getDay()+6)%7),last=new Date(y,m+1,0);
+  const end=new Date(y,m+1,(6-(last.getDay()+6)%7));
+  const days=[];for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1))days.push(new Date(d));
+  const today=ymd(new Date());
+  const people=[...new Set([...Object.values(SH_DEF).flat(),...Object.values(shifts).flatMap(o=>SH_K.map(k=>typeof o[k]==="string"?o[k]:""))].flatMap(names))].sort();
+  if(shWho&&!people.includes(shWho))people.push(shWho);
+  const wdS=[0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(loc,{weekday:"long"}));
+  const nm=s=>names(s).map(n=>n===shWho?`<mark>${esc(n)}</mark>`:esc(n)).join(", ");
+  const cell=d=>{
+    const k=ymd(d);
+    if(d.getMonth()!==m)return `<div class="day out"><div class="dh"><b>${esc(d.toLocaleDateString(loc,{day:"numeric",month:"short"}))}</b></div></div>`;
+    const v=shOf(d),ed=!!shifts[k];
+    return `<div class="day${k===today?" today":""}" data-d="${k}"${canWrite&&db?` tabindex="0" role="button" aria-label="${esc(t("sh_edit",{d:d.toLocaleDateString(loc,{day:"numeric",month:"long"})}))}"`:""}>
+      <div class="dh"><b>${d.getDate()}</b><span class="wdn">${esc(wdS[(d.getDay()+6)%7])}</span>${k===today?`<span class="tg">${esc(t("sh_today"))}</span>`:ed?`<span class="tg ed">${esc(t("sh_edited"))}</span>`:""}</div>
+      ${SH_K.map((s,i)=>`<div class="sr s-${s}"><span class="sp">${SH_P[i]}</span>${v[i].trim()?`<span>${nm(v[i])}</span>`:`<span class="un">${esc(i===2?t("sh_un"):"—")}</span>`}</div>`).join("")}</div>`;
+  };
+  $("v-shift").innerHTML=`<div class="shh">
+    <button class="btn ib" data-sm="-1" aria-label="${esc(t("sh_prev"))}" title="${esc(t("sh_prev"))}">‹</button>
+    <h2>${esc(shM.toLocaleDateString(loc,{month:"long",year:"numeric"}))}</h2>
+    <button class="btn ib" data-sm="1" aria-label="${esc(t("sh_next"))}" title="${esc(t("sh_next"))}">›</button>
+    <button class="btn" data-sm="0">${esc(t("sh_today"))}</button>
+    <select id="shwho" aria-label="${esc(t("sh_who"))}"><option value="">${esc(t("sh_all"))}</option>${people.map(p=>`<option${p===shWho?" selected":""}>${esc(p)}</option>`).join("")}</select></div>
+    <div class="leg">${SH_K.map(s=>`<span class="s-${s}">${esc(t("sh_l_"+s))}</span>`).join("")}</div>
+    <div class="cal">${wdS.map(w=>`<div class="wd">${esc(w)}</div>`).join("")}${days.map(cell).join("")}</div>
+    <ul class="shn"><li>${esc(t("sh_n1"))}</li><li>${esc(t("sh_n2"))}</li><li>${esc(t("sh_n3"))}</li></ul>`;
+}
+$("v-shift").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sm]");
+  if(b){const s=+b.dataset.sm;if(s){shM=new Date(shM.getFullYear(),shM.getMonth()+s,1)}else{const n=new Date();shM=new Date(n.getFullYear(),n.getMonth(),1)}render();return}
+  const d=e.target.closest(".day[data-d]");if(d&&canWrite&&db)openShift(d.dataset.d);
+});
+$("v-shift").addEventListener("keydown",e=>{const d=e.target.closest(".day[data-d]");if(d&&(e.key==="Enter"||e.key===" ")&&canWrite&&db){e.preventDefault();openShift(d.dataset.d)}});
+$("v-shift").addEventListener("change",e=>{if(e.target.id==="shwho"){shWho=e.target.value;render();$("shwho").focus()}});
+const sf=$("sf");
+function shTitle(){$("stitle").textContent=t("sh_edit",{d:parseYmd(shEd).toLocaleDateString(T[L].loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"})})}
+function openShift(k){
+  shEd=k;const v=shOf(parseYmd(k));SH_K.forEach((s,i)=>sf[s].value=v[i]);
+  $("smsg").textContent="";$("sreset").hidden=!shifts[k];shTitle();$("sdlg").showModal();
+}
+$("scancel").addEventListener("click",()=>$("sdlg").close());
+sf.addEventListener("submit",async e=>{
+  e.preventDefault();if(!db){$("smsg").textContent=t("m_noDb");return}
+  const d={updatedAt:Date.now()};SH_K.forEach(s=>d[s]=names(sf[s].value).join(", "));
+  $("ssave").disabled=true;$("smsg").textContent=t("m_saving");
+  try{await db.doc("shifts/"+shEd).set(d);$("sdlg").close()}
+  catch(err){$("smsg").textContent=t(err&&err.code==="invalid_argument"?"m_readonly":"m_saveFail")}
+  finally{$("ssave").disabled=false}
+});
+$("sreset").addEventListener("click",async()=>{
+  try{await db.doc("shifts/"+shEd).delete();$("sdlg").close()}catch(err){$("smsg").textContent=t("m_saveFail")}
+});
 
 /* ---------- open / drag ---------- */
 const openById=id=>{const x=items.find(y=>y._id===id);if(x)openForm(x)};
@@ -544,6 +667,7 @@ applyLang();
     if(!s.metadata.fromCache){clearTimeout(timer);if(note==="n_slow")note=canWrite?"n_default":"n_readonly"}
     emptyKey="e_none";items=s.docs.map(d=>Object.assign({_id:d.id},d.data()));render();
   },err=>{clearTimeout(timer);emptyKey="i_loadFail";items=[];render()});
+  db.collection("shifts").onSnapshot(s=>{shifts={};s.docs.forEach(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.id))shifts[d.id]=d.data()||{}});if(V==="shift")render()},()=>{});
 })();
 }
 </script>
