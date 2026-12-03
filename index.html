@@ -724,7 +724,7 @@ t_kpiHint:"ส่วนนี้ใช้คำนวณ KPI ของผู้�
 k_win:"หน้าต่างการประเมิน KPI",k_del:"ลบข้อมูลที่กรอกเอง",k_autoTag:"อัตโนมัติ",k_auto:"คำนวณอัตโนมัติ",k_allMonths:"ทุกเดือน",
 k_autoNote:"หัวข้อ 1–4 คำนวณอัตโนมัติจากเคสที่บันทึก (ตามผู้รับผิดชอบและเดือนที่แจ้ง) · หัวข้อ 5–6 หัวหน้างานกรอกในหน้าต่างประเมิน · คลิกการ์ดหรือแถวเพื่อดูรายละเอียด",
 k_empty2:"ยังไม่มีเคสที่ระบุผู้รับผิดชอบ เมื่อบันทึกเคสพร้อมชื่อผู้รับผิดชอบ ระบบจะคำนวณ KPI ให้อัตโนมัติ",
-k_missing:"ยังขาดข้อมูลหัวข้อ {list}",k_partial:"(คะแนนจากหัวข้อที่มีข้อมูล)",k_check:"เคสที่ควรตรวจ:",k_noData:"ยังไม่มีข้อมูลในเดือนนี้",
+k_missing:"ยังขาดข้อมูลหัวข้อ {list}",k_partial:"เทียบเป็น 100 จาก {got} / {max} คะแนนที่มีข้อมูล · ยังขาดหัวข้อ {list}",k_check:"เคสที่ควรตรวจ:",k_noData:"ยังไม่มีข้อมูลในเดือนนี้",
 ku_k1:"เคสที่ถูกต้องครบถ้วน / เคสที่หัวหน้าตรวจแล้ว",ku_k2:"Ticket ที่ตอบทัน SLA / Ticket ทั้งหมด",ku_k3:"ครั้งที่สอนครบ 5 ข้อ / ครั้งที่มีการสอน",ku_k4:"Ticket ที่บันทึกครบ / Ticket ที่เริ่มดำเนินการแล้ว",
 ks_k1:"ที่มา: ช่อง “ผลตรวจคุณภาพคำตอบ” ในแต่ละเคส",ks_k2:"ที่มา: เวลาแจ้ง → เวลาตอบกลับ เทียบความเร่งด่วน (ด่วนมาก = วิกฤต 10 นาที, สูง 20 นาที, อื่นๆ 60 นาที) · เคสที่ยังไม่ตอบและเลยเวลาแล้วนับว่าไม่ทัน",
 ks_k3:"ที่มา: Checklist การสอนในแต่ละเคส",ks_k4:"ที่มา: เคสที่ไม่ใช่สถานะ “รับเรื่องแล้ว” ต้องมีผู้แจ้ง ช่องทาง หมวดหมู่ ปัญหา ความเร่งด่วน ผู้รับผิดชอบ การตอบกลับ และเวลาตอบกลับ · เคสที่เสร็จ/ปิดต้องมีวิธีแก้ถาวร",
@@ -736,7 +736,7 @@ t_kpiHint:"Used to calculate the assignee's KPI automatically. Optional.",
 k_win:"KPI evaluation window",k_del:"Delete manual entries",k_autoTag:"Auto",k_auto:"Auto-calculated",k_allMonths:"All months",
 k_autoNote:"Items 1–4 are calculated automatically from logged cases (by assignee and report month) · items 5–6 are entered by the supervisor in the evaluation window · click a card or row for details",
 k_empty2:"No cases with an assignee yet. Once cases are logged with an assignee, KPI is calculated automatically.",
-k_missing:"Missing data for item {list}",k_partial:"(score from items with data)",k_check:"Cases to check:",k_noData:"No data this month yet",
+k_missing:"Missing data for item {list}",k_partial:"Scaled to 100 from {got} / {max} points with data · item {list} still missing",k_check:"Cases to check:",k_noData:"No data this month yet",
 ku_k1:"correct & complete / checked by supervisor",ku_k2:"replied within SLA / all tickets",ku_k3:"sessions with all 5 steps / sessions",ku_k4:"fully logged / tickets in progress or later",
 ks_k1:"Source: the “answer quality check” field on each case",ks_k2:"Source: report time → reply time vs priority (urgent = critical 10 min, high 20 min, others 60 min) · unanswered cases past the limit count as late",
 ks_k3:"Source: the teaching checklist on each case",ks_k4:"Source: cases past “Received” need reporter, channel, category, issue, priority, assignee, reply and reply time · resolved/closed cases also need a permanent fix",
@@ -748,7 +748,7 @@ t_kpiHint:"用于自动计算负责人的 KPI，可选填",
 k_win:"KPI 考核窗口",k_del:"删除手动填写的数据",k_autoTag:"自动",k_auto:"自动计算",k_allMonths:"全部月份",
 k_autoNote:"第 1–4 项根据已记录的工单自动计算（按负责人和报告月份）· 第 5–6 项由主管在考核窗口填写 · 点击卡片或行查看详情",
 k_empty2:"暂无指定负责人的工单。记录工单并填写负责人后，系统会自动计算 KPI。",
-k_missing:"第 {list} 项缺少数据",k_partial:"（按有数据的项目计分）",k_check:"需检查的工单：",k_noData:"本月暂无数据",
+k_missing:"第 {list} 项缺少数据",k_partial:"按有数据的 {got} / {max} 分折算为 100 分 · 第 {list} 项仍缺数据",k_check:"需检查的工单：",k_noData:"本月暂无数据",
 ku_k1:"正确完整 / 主管已检查",ku_k2:"按 SLA 回复 / 全部工单",ku_k3:"完成 5 步的教学 / 教学次数",ku_k4:"记录完整 / 已开始处理的工单",
 ks_k1:"来源：每个工单的“回复质量检查”",ks_k2:"来源：报告时间 → 回复时间，按优先级比较（紧急 10 分钟，高 20 分钟，其他 60 分钟）· 未回复且已超时的计为超时",
 ks_k3:"来源：每个工单的教学清单",ks_k4:"来源：非“已受理”状态的工单须有报告人、渠道、类别、问题、优先级、负责人、回复和回复时间 · 已解决/已关闭的还须有永久方案",
@@ -774,7 +774,7 @@ function kAuto(emp,month){
 }
 const kDoc=(emp,m)=>kpis.find(x=>String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase()&&x.month===m);
 function kVals(emp,month,man){const a=kAuto(emp,month),v={k5:man?man.k5:"",k6:man?man.k6:null};for(const k of AB){v[k+"a"]=a[k].a;v[k+"b"]=a[k].b}return{a,v}}
-function kScore(v){const p=kPts(v),tot=kTotal(v);let got=0,max=0;KC.forEach((c,i)=>{if(p[i]!=null){got+=p[i];max+=c.w}});return{p,tot,got:trunc2(got),max,miss:KC.map((c,i)=>p[i]==null?i+1:0).filter(Boolean).join(", ")}}
+function kScore(v){const p=kPts(v),tot=kTotal(v);let got=0,max=0;KC.forEach((c,i)=>{if(p[i]!=null){got+=p[i];max+=c.w}});return{p,tot,got:trunc2(got),max,pct:tot!=null?tot:max?trunc2(got/max*100):null,miss:KC.map((c,i)=>p[i]==null?i+1:0).filter(Boolean).join(", ")}}
 $("kcrit").innerHTML=KC.map(c=>`<fieldset class="kc"><legend><span data-t="kc_${c.k}"></span><span class="pts" id="kp_${c.k}"></span></legend>
   ${c.t==="ab"?`<div class="auto full"><span class="atag" data-t="k_autoTag"></span><b id="ka_${c.k}"></b><span data-t="ku_${c.k}"></span></div><div class="codes full" id="kq_${c.k}"></div>`
    :c.t==="pct"?`<label><span data-t="kl_k5"></span><input type="number" min="0" max="100" step="0.01" inputmode="decimal" name="k5"></label>`
@@ -790,13 +790,13 @@ function kPeople(){
 }
 function kRead(){return kVals(kf.employee.value.trim(),kf.month.value.trim(),{k5:kf.k5.value,k6:[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked)})}
 function kCalc(){
-  const{a,v}=kRead(),s=kScore(v),b=band(s.tot);
+  const{a,v}=kRead(),s=kScore(v),b=band(s.pct);
   KC.forEach((c,i)=>{$("kp_"+c.k).textContent=`${s.p[i]==null?"–":trunc2(s.p[i]).toFixed(2)} / ${c.w}`;
     if(c.t!=="ab")return;const r=a[c.k];$("ka_"+c.k).textContent=`${r.a} / ${r.b}`;
     $("kq_"+c.k).innerHTML=r.bad.length?`<span class="hint" style="grid-column:auto">${esc(t("k_check"))}</span>`+r.bad.map(x=>`<button type="button" class="code" data-open="${esc(x._id)}">${esc(x.code||"?")}</button>`).join(""):r.b?"":`<span class="hint">${esc(t("k_noData"))}</span>`});
-  $("ktot").textContent=f2(s.tot!=null?s.tot:s.got);$("ktmax").textContent=s.tot!=null?"/ 100":`/ ${s.max} ${t("k_partial")}`;
+  $("ktot").textContent=f2(s.pct);$("ktmax").textContent="/ 100";
   $("kband").className="band b"+b;$("kband").textContent=b?t("kb_"+b):t("k_missing",{list:s.miss});$("kres").textContent=b?t("kr_"+b):"";
-  $("kguide").textContent=b===5?t("k_low1"):b===6?t("k_low2"):"";
+  $("kguide").textContent=[s.tot==null&&s.max?t("k_partial",{got:f2(s.got),max:s.max,list:s.miss}):"",b===5?t("k_low1"):b===6?t("k_low2"):""].filter(Boolean).join(" · ");
   $("kw1").hidden=!(a.k1.b<10);
   const na=kf.notifiedAt.value;$("kdue").textContent=/^\d{4}-\d\d-\d\d$/.test(na)?t("k_due",{d:addWd(na,5).toLocaleDateString(T[L].loc,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}):"";
 }
@@ -823,7 +823,7 @@ kf.addEventListener("submit",async e=>{
   e.preventDefault();if(!db){$("kmsg").textContent=t("m_noDb");return}
   const emp=kf.employee.value.trim(),m=kf.month.value.trim(),{v}=kRead(),auto={};for(const k of AB){auto[k+"a"]=v[k+"a"];auto[k+"b"]=v[k+"b"]}
   const ev={};for(const c of KC)ev[c.k]=kf["e_"+c.k].value.trim();
-  const d={employee:emp,month:m,evaluator:kf.evaluator.value.trim(),status:kf.status.value,v:{k5:num(v.k5)??"",k6:v.k6},auto,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),updatedAt:Date.now()};
+  const d={employee:emp,month:m,evaluator:kf.evaluator.value.trim(),status:kf.status.value,v:{k5:num(v.k5)??"",k6:v.k6},auto,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),score:kScore(v).pct,updatedAt:Date.now()};
   kEd=kDoc(emp,m)||null;$("ksave").disabled=true;$("kmsg").textContent=t("m_saving");
   try{if(kEd)await db.doc("kpi/"+kEd._id).update(d);else{d.createdAt=Date.now();await db.collection("kpi").add(d)}$("kdlg").close()}
   catch(err){$("kmsg").textContent=t(err&&err.code==="invalid_argument"?"m_readonly":"m_saveFail")}
@@ -847,12 +847,12 @@ function renderKpi(){
   if(kWho&&!emps.includes(kWho))kWho="";if(kMon&&!months.includes(kMon))kMon="";
   const list=all.filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon));
   const latest=new Map();for(const r of list)if(!latest.has(r.emp))latest.set(r.emp,r);
-  const score=r=>`${f2(r.tot!=null?r.tot:r.got)}<small> / ${r.tot!=null?100:r.max}</small>`;
-  const sum=[...latest.values()].sort((x,y)=>x.emp.localeCompare(y.emp)).map(r=>{const b=band(r.tot);
-    return `<button type="button" class="ks b${b}" data-e="${esc(r.emp)}" data-m="${esc(r.month)}"><span class="nm">${esc(r.emp)} · ${esc(monL(r.month))}</span><b>${score(r)}</b><span class="band">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span><small>${esc(b?t("kr_"+b):t("k_partial"))}</small></button>`}).join("");
+  const score=r=>`${f2(r.pct)}<small> / 100</small>`;
+  const sum=[...latest.values()].sort((x,y)=>x.emp.localeCompare(y.emp)).map(r=>{const b=band(r.pct);
+    return `<button type="button" class="ks b${b}" data-e="${esc(r.emp)}" data-m="${esc(r.month)}"><span class="nm">${esc(r.emp)} · ${esc(monL(r.month))}</span><b>${score(r)}</b><span class="band">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span><small>${esc(r.tot==null&&r.max?t("k_partial",{got:f2(r.got),max:r.max,list:r.miss}):b?t("kr_"+b):"")}</small></button>`}).join("");
   const msg=kErr?t(kErr):!db?t(emptyKey==="e_none"?"loading":emptyKey):list.length?"":t("k_empty2");
-  const rows=list.map(r=>{const b=band(r.tot);
-    return `<tr data-e="${esc(r.emp)}" data-m="${esc(r.month)}" tabindex="0"><td class="id">${esc(monL(r.month))}</td><td>${esc(r.emp)}${r.doc&&r.doc.evaluator?`<div class="orig">${esc(t("k_by"))} ${esc(r.doc.evaluator)}</div>`:""}</td>${KC.map((c,i)=>`<td>${f2(r.p[i]==null?null:trunc2(r.p[i]))}${c.t==="ab"?`<div class="orig">${r.a[c.k].a}/${r.a[c.k].b}</div>`:""}</td>`).join("")}<td class="tot">${r.tot!=null?f2(r.tot):`<span class="orig">${f2(r.got)} / ${r.max}</span>`}</td><td><span class="band b${b}">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${esc(r.doc?tr(KST,"KST",r.doc.status):t("k_auto"))}</td></tr>`}).join("");
+  const rows=list.map(r=>{const b=band(r.pct);
+    return `<tr data-e="${esc(r.emp)}" data-m="${esc(r.month)}" tabindex="0"><td class="id">${esc(monL(r.month))}</td><td>${esc(r.emp)}${r.doc&&r.doc.evaluator?`<div class="orig">${esc(t("k_by"))} ${esc(r.doc.evaluator)}</div>`:""}</td>${KC.map((c,i)=>`<td>${f2(r.p[i]==null?null:trunc2(r.p[i]))}${c.t==="ab"?`<div class="orig">${r.a[c.k].a}/${r.a[c.k].b}</div>`:""}</td>`).join("")}<td class="tot">${f2(r.pct)}${r.tot==null&&r.max?`<div class="orig">${f2(r.got)} / ${r.max}</div>`:""}</td><td><span class="band b${b}">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${esc(r.doc?tr(KST,"KST",r.doc.status):t("k_auto"))}</td></tr>`}).join("");
   const refOpen=!!$("v-kpi").querySelector(".ref[open]");
   const refRes=[1,2,3,4,5,6].map(n=>`<tr><td>${esc(n<6?RANGES[n-1]:t("k_below70"))}</td><td><span class="band b${n}">${esc(t("kb_"+n))}</span></td><td>${esc(t("kr_"+n))}</td></tr>`).join("");
   $("v-kpi").innerHTML=`<div class="kbar"><select id="kwho" aria-label="${esc(t("k_emp"))}"><option value="">${esc(t("sh_all"))}</option>${emps.map(e=>`<option value="${esc(e)}"${e===kWho?" selected":""}>${esc(e)}</option>`).join("")}</select>
@@ -885,8 +885,8 @@ $("v-kpi").addEventListener("change",e=>{if(e.target.id==="kwho")kWho=e.target.v
 async function kCsv(){
   const cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   const head=[t("k_hMonth"),t("k_hEmp"),t("k_evaluator"),...KC.map(c=>t("kc_"+c.k)),t("k_hTot"),t("k_hRes"),t("k_hProb"),t("k_status"),t("k_notified"),t("k_review")];
-  const rows=kRows().filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon)).map(r=>{const b=band(r.tot),d=r.doc||{};
-    return [r.month,r.emp,d.evaluator,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.tot==null?"":r.tot.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",r.doc?tr(KST,"KST",d.status):t("k_auto"),d.notifiedAt,d.review]});
+  const rows=kRows().filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon)).map(r=>{const b=band(r.pct),d=r.doc||{};
+    return [r.month,r.emp,d.evaluator,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.pct==null?"":r.pct.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",r.doc?tr(KST,"KST",d.status):t("k_auto"),d.notifiedAt,d.review]});
   const csv="﻿"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
   try{await downloads.save({filename:`helpdesk-kpi-${ymd(new Date())}.csv`,data:new Blob([csv],{type:"text/csv"})})}catch(e){}
 }
