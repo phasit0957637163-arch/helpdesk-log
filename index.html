@@ -313,7 +313,7 @@ button.ks{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}but
 <form id="kf">
   <h2 id="ktitle"></h2>
   <label><span data-t="k_emp"></span><input name="employee" required list="kpeople" autocomplete="off" data-tp="k_empph"></label>
-  <label><span data-t="k_month"></span><input type="month" name="month" required pattern="\d{4}-\d{2}" placeholder="YYYY-MM"></label>
+  <label><span data-t="k_month"></span><input type="month" name="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM"></label>
   <label><span data-t="k_evaluator"></span><input name="evaluator"></label>
   <label><span data-t="k_status"></span><select name="status"></select></label>
   <div id="kcrit" class="full kcrit"></div>
@@ -619,7 +619,7 @@ $("sreset").addEventListener("click",async()=>{
 
 /* ---------- KPI (Application Helpdesk probation KPI, 100 points) ---------- */
 const KT={
-th:{v_kpi:"ประเมิน KPI",k_add:"ประเมิน KPI ใหม่",k_new:"ประเมิน KPI ใหม่",k_edit:"แก้ไขการประเมิน KPI",k_emp:"พนักงานที่ประเมิน",k_empph:"เช่น Toey",k_month:"เดือนที่ประเมิน",k_evaluator:"ผู้ประเมิน",k_status:"สถานะการประเมิน",
+th:{v_kpi:"ประเมิน KPI",k_add:"ประเมิน KPI ใหม่",k_new:"ประเมิน KPI ใหม่",k_edit:"แก้ไขการประเมิน KPI",k_emp:"พนักงานที่ประเมิน",k_empph:"เช่น Toey",k_month:"เดือนที่ประเมิน (เว้นว่าง = งานทั้งหมด)",k_evaluator:"ผู้ประเมิน",k_status:"สถานะการประเมิน",
 k_by:"ประเมินโดย",k_avg:"เฉลี่ยจาก {n} เดือน",k_total:"คะแนน KPI รวม",k_empty:"ยังไม่มีการประเมิน กด “ประเมิน KPI ใหม่” เพื่อเริ่ม",k_noAccess:"ข้อมูล KPI ดูได้เฉพาะผู้มีสิทธิ์ Editor ขึ้นไป",k_hint:"คลิกแถวเพื่อแก้ไขการประเมิน",
 k_hMonth:"เดือน",k_hEmp:"พนักงาน",k_hTot:"รวม",
 kc_k1:"1. ความถูกต้องและการแก้ปัญหา (25)",kc_k2:"2. การตอบกลับตาม SLA (20)",kc_k3:"3. การสอนและแนะนำการใช้ระบบ (20)",kc_k4:"4. การบันทึกและติดตาม Ticket (15)",kc_k5:"5. ความรู้เกี่ยวกับระบบของบริษัท (10)",kc_k6:"6. ความรับผิดชอบและมาตรฐานงาน (10)",
@@ -645,7 +645,7 @@ k_round:"คะแนนรวมแสดงทศนิยม 2 ตำแห�
 k_excl:"ไม่ควรนำเคสที่ไม่ได้รับการมอบหมาย สิทธิ์เข้าถึง หรือการฝึกอบรมเพียงพอมาคิดคะแนน",k_refLow:"แนวทางกรณีคะแนนต่ำกว่าเกณฑ์",k_refRev:"การตรวจสอบและทบทวนคะแนน",
 k_rev:"แจ้งคะแนนและหลักฐานให้พนักงานตรวจสอบ เปิดโอกาสให้ขอทบทวนภายใน 5 วันทำการหลังได้รับผล และให้ผู้ประเมินบันทึกเหตุผลการปรับคะแนนหรือยืนยันผลไว้เป็นหลักฐาน การเปลี่ยนเกณฑ์ควรแจ้งก่อนเริ่มรอบประเมินใหม่",
 KST:["ร่าง","แจ้งพนักงานแล้ว","ขอทบทวน","ยืนยันผลแล้ว"]},
-en:{v_kpi:"KPI evaluation",k_add:"New KPI evaluation",k_new:"New KPI evaluation",k_edit:"Edit KPI evaluation",k_emp:"Employee",k_empph:"e.g. Toey",k_month:"Month evaluated",k_evaluator:"Evaluator",k_status:"Evaluation status",
+en:{v_kpi:"KPI evaluation",k_add:"New KPI evaluation",k_new:"New KPI evaluation",k_edit:"Edit KPI evaluation",k_emp:"Employee",k_empph:"e.g. Toey",k_month:"Month (leave empty = all work)",k_evaluator:"Evaluator",k_status:"Evaluation status",
 k_by:"By",k_avg:"Average of {n} months",k_total:"Total KPI score",k_empty:"No evaluations yet. Press “New KPI evaluation” to start.",k_noAccess:"KPI data is visible to Editors and above only",k_hint:"Click a row to edit an evaluation",
 k_hMonth:"Month",k_hEmp:"Employee",k_hTot:"Total",
 kc_k1:"1. Accuracy & problem solving (25)",kc_k2:"2. Response within SLA (20)",kc_k3:"3. Teaching & system guidance (20)",kc_k4:"4. Ticket logging & follow-up (15)",kc_k5:"5. Knowledge of company systems (10)",kc_k6:"6. Responsibility & work standards (10)",
@@ -671,7 +671,7 @@ k_round:"Totals show 2 decimals and are never rounded up into a higher band",k_m
 k_excl:"Don't score cases the employee wasn't assigned, lacked access for, or wasn't adequately trained on",k_refLow:"When the score is below the criteria",k_refRev:"Score review",
 k_rev:"Share the score and evidence with the employee, allow a review request within 5 working days, and have the evaluator record the reason for any adjustment or confirmation. Announce criteria changes before a new round starts.",
 KST:["Draft","Shared with employee","Review requested","Confirmed"]},
-zh:{v_kpi:"KPI 考核",k_add:"新建 KPI 考核",k_new:"新建 KPI 考核",k_edit:"编辑 KPI 考核",k_emp:"被考核员工",k_empph:"例如 Toey",k_month:"考核月份",k_evaluator:"考核人",k_status:"考核状态",
+zh:{v_kpi:"KPI 考核",k_add:"新建 KPI 考核",k_new:"新建 KPI 考核",k_edit:"编辑 KPI 考核",k_emp:"被考核员工",k_empph:"例如 Toey",k_month:"考核月份（留空 = 全部工作）",k_evaluator:"考核人",k_status:"考核状态",
 k_by:"考核人",k_avg:"{n} 个月平均",k_total:"KPI 总分",k_empty:"暂无考核，点击“新建 KPI 考核”开始",k_noAccess:"KPI 数据仅编辑者（Editor）及以上可查看",k_hint:"点击行可编辑考核",
 k_hMonth:"月份",k_hEmp:"员工",k_hTot:"总分",
 kc_k1:"1. 准确性与问题解决 (25)",kc_k2:"2. 按 SLA 回复 (20)",kc_k3:"3. 系统使用教学与指导 (20)",kc_k4:"4. 工单记录与跟进 (15)",kc_k5:"5. 公司系统知识 (10)",kc_k6:"6. 责任心与工作标准 (10)",
@@ -709,50 +709,50 @@ function kPts(v){
   return KC.map(c=>{
     if(c.t==="ab"){const a=num(v[c.k+"a"]),b=num(v[c.k+"b"]);return a==null||b==null||b<=0||a<0||a>b?null:c.w*a/b}
     if(c.t==="pct"){const s=num(v.k5);return s==null||s<0||s>100?null:c.w*s/100}
-    return Array.isArray(v.k6)?2*v.k6.filter(Boolean).length:null;
+    return v.k6p!=null?v.k6p:Array.isArray(v.k6)?2*v.k6.filter(Boolean).length:null;
   });
 }
 const kTotal=v=>{const p=kPts(v||{});return p.some(x=>x==null)?null:trunc2(p.reduce((a,b)=>a+b,0))};
 const band=s=>s==null?0:s>=95?1:s>=90?2:s>=85?3:s>=80?4:s>=70?5:6;
 const addWd=(s,n)=>{const d=parseYmd(s);while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n--}return d};
-const monL=m=>{if(!/^\d{4}-\d\d$/.test(m||""))return m||"";const[y,mm]=m.split("-");return new Date(+y,+mm-1,1).toLocaleDateString(T[L].loc,{month:"short",year:"numeric"})};
+const monL=m=>{if(!m||m==="ALL")return t("k_allWork");if(!/^\d{4}-\d\d$/.test(m||""))return m||"";const[y,mm]=m.split("-");return new Date(+y,+mm-1,1).toLocaleDateString(T[L].loc,{month:"short",year:"numeric"})};
 const KT2={
 th:{t_kpi:"ข้อมูลสำหรับ KPI ของผู้รับผิดชอบ",t_qa:"ผลตรวจคุณภาพคำตอบ (หัวหน้างาน)",QA:["ยังไม่ตรวจ","ถูกต้องครบถ้วน","ไม่ถูกต้อง / ไม่ครบ"],
 t_excl:"ไม่นับเคสนี้ใน KPI (ไม่ได้รับมอบหมาย ไม่มีสิทธิ์เข้าถึง หรือยังไม่ได้รับการอบรม)",t_teach:"มีการสอน / แนะนำการใช้ระบบในเคสนี้ (ติ๊กข้อที่ทำ)",
 t_teach1:"อธิบายเป้าหมาย",t_teach2:"สาธิตขั้นตอนถูกต้อง",t_teach3:"ให้ผู้ใช้ทดลอง",t_teach4:"ตรวจความเข้าใจ",t_teach5:"สรุปหรือส่งคู่มือ",
 t_kpiHint:"ส่วนนี้ใช้คำนวณ KPI ของผู้รับผิดชอบโดยอัตโนมัติ ไม่บังคับกรอก",
-k_win:"หน้าต่างการประเมิน KPI",k_del:"ลบข้อมูลที่กรอกเอง",k_autoTag:"อัตโนมัติ",k_auto:"คำนวณอัตโนมัติ",k_allMonths:"ทุกเดือน",
-k_autoNote:"หัวข้อ 1–4 คำนวณอัตโนมัติจากเคสที่บันทึก (ตามผู้รับผิดชอบและเดือนที่แจ้ง) · หัวข้อ 5–6 หัวหน้างานกรอกในหน้าต่างประเมิน · คลิกการ์ดหรือแถวเพื่อดูรายละเอียด",
+k_win:"หน้าต่างการประเมิน KPI",k_del:"ลบข้อมูลที่กรอกเอง",k_autoTag:"อัตโนมัติ",k_auto:"คำนวณอัตโนมัติ",k_allMonths:"งานทั้งหมด (รวมทุกเดือน)",
+k_autoNote:"คะแนนคิดรวมจากงานทั้งหมดของแต่ละคน (เลือกเดือนเพื่อดูแยกรายเดือนได้) · หัวข้อ 1–4 คำนวณอัตโนมัติจากเคสที่เป็นผู้รับผิดชอบ · หัวข้อ 5–6 หัวหน้างานกรอกในหน้าต่างประเมิน · คลิกการ์ดหรือแถวเพื่อดูรายละเอียด",
 k_empty2:"ยังไม่มีเคสที่ระบุผู้รับผิดชอบ เมื่อบันทึกเคสพร้อมชื่อผู้รับผิดชอบ ระบบจะคำนวณ KPI ให้อัตโนมัติ",
 k_missing:"ยังขาดข้อมูลหัวข้อ {list}",k_partial:"เทียบเป็น 100 จาก {got} / {max} คะแนนที่มีข้อมูล · ยังขาดหัวข้อ {list}",k_check:"เคสที่ควรตรวจ:",k_noData:"ยังไม่มีข้อมูลในเดือนนี้",
 ku_k1:"เคสที่ถูกต้องครบถ้วน / เคสที่หัวหน้าตรวจแล้ว",ku_k2:"Ticket ที่ตอบทัน SLA / Ticket ทั้งหมด",ku_k3:"ครั้งที่สอนครบ 5 ข้อ / ครั้งที่มีการสอน",ku_k4:"Ticket ที่บันทึกครบ / Ticket ที่เริ่มดำเนินการแล้ว",
 ks_k1:"ที่มา: ช่อง “ผลตรวจคุณภาพคำตอบ” ในแต่ละเคส",ks_k2:"ที่มา: เวลาแจ้ง → เวลาตอบกลับ เทียบความเร่งด่วน (ด่วนมาก = วิกฤต 10 นาที, สูง 20 นาที, อื่นๆ 60 นาที) · เคสที่ยังไม่ตอบและเลยเวลาแล้วนับว่าไม่ทัน",
 ks_k3:"ที่มา: Checklist การสอนในแต่ละเคส",ks_k4:"ที่มา: เคสที่ไม่ใช่สถานะ “รับเรื่องแล้ว” ต้องมีผู้แจ้ง ช่องทาง หมวดหมู่ ปัญหา ความเร่งด่วน ผู้รับผิดชอบ การตอบกลับ และเวลาตอบกลับ · เคสที่เสร็จ/ปิดต้องมีวิธีแก้ถาวร",
-ks_k5:"กรอกคะแนนทดสอบความรู้ประจำเดือน",ks_k6:"หัวหน้างานติ๊กตามหลักฐาน"},
+ks_k5:"กรอกคะแนนทดสอบความรู้ประจำเดือน",ks_k6:"หัวหน้างานติ๊กตามหลักฐาน",k_allWork:"งานทั้งหมด",k_avgOf:"ภาพรวมใช้ค่าเฉลี่ยจากที่กรอกรายเดือน {n} เดือน: {v}",k_noMonthly:"ยังไม่ได้กรอกรายเดือน — เลือกเดือนที่ต้องการแล้วกรอกหัวข้อนี้"},
 en:{t_kpi:"KPI data for the assignee",t_qa:"Answer quality check (supervisor)",QA:["Not checked","Correct & complete","Incorrect / incomplete"],
 t_excl:"Exclude this case from KPI (not assigned, no access, or not yet trained)",t_teach:"Teaching / system guidance given in this case (tick what was done)",
 t_teach1:"Explained the goal",t_teach2:"Demonstrated correctly",t_teach3:"Let the user try",t_teach4:"Checked understanding",t_teach5:"Summarized or sent a manual",
 t_kpiHint:"Used to calculate the assignee's KPI automatically. Optional.",
-k_win:"KPI evaluation window",k_del:"Delete manual entries",k_autoTag:"Auto",k_auto:"Auto-calculated",k_allMonths:"All months",
-k_autoNote:"Items 1–4 are calculated automatically from logged cases (by assignee and report month) · items 5–6 are entered by the supervisor in the evaluation window · click a card or row for details",
+k_win:"KPI evaluation window",k_del:"Delete manual entries",k_autoTag:"Auto",k_auto:"Auto-calculated",k_allMonths:"All work (every month)",
+k_autoNote:"Scores combine each person's whole workload (pick a month to see one month) · items 1–4 are calculated automatically from the cases they're assigned to · items 5–6 are entered by the supervisor in the evaluation window · click a card or row for details",
 k_empty2:"No cases with an assignee yet. Once cases are logged with an assignee, KPI is calculated automatically.",
 k_missing:"Missing data for item {list}",k_partial:"Scaled to 100 from {got} / {max} points with data · item {list} still missing",k_check:"Cases to check:",k_noData:"No data this month yet",
 ku_k1:"correct & complete / checked by supervisor",ku_k2:"replied within SLA / all tickets",ku_k3:"sessions with all 5 steps / sessions",ku_k4:"fully logged / tickets in progress or later",
 ks_k1:"Source: the “answer quality check” field on each case",ks_k2:"Source: report time → reply time vs priority (urgent = critical 10 min, high 20 min, others 60 min) · unanswered cases past the limit count as late",
 ks_k3:"Source: the teaching checklist on each case",ks_k4:"Source: cases past “Received” need reporter, channel, category, issue, priority, assignee, reply and reply time · resolved/closed cases also need a permanent fix",
-ks_k5:"Enter the monthly knowledge test score",ks_k6:"Supervisor ticks based on evidence"},
+ks_k5:"Enter the monthly knowledge test score",ks_k6:"Supervisor ticks based on evidence",k_allWork:"All work",k_avgOf:"Overall uses the average of {n} monthly entries: {v}",k_noMonthly:"No monthly entries yet — pick a month and fill in this item"},
 zh:{t_kpi:"负责人的 KPI 数据",t_qa:"回复质量检查（主管）",QA:["未检查","正确完整","不正确 / 不完整"],
 t_excl:"此工单不计入 KPI（未分配、无访问权限或尚未培训）",t_teach:"本工单中进行了系统使用教学 / 指导（勾选已完成的项）",
 t_teach1:"说明目标",t_teach2:"正确演示步骤",t_teach3:"让用户试操作",t_teach4:"检查理解",t_teach5:"总结或发送手册",
 t_kpiHint:"用于自动计算负责人的 KPI，可选填",
-k_win:"KPI 考核窗口",k_del:"删除手动填写的数据",k_autoTag:"自动",k_auto:"自动计算",k_allMonths:"全部月份",
-k_autoNote:"第 1–4 项根据已记录的工单自动计算（按负责人和报告月份）· 第 5–6 项由主管在考核窗口填写 · 点击卡片或行查看详情",
+k_win:"KPI 考核窗口",k_del:"删除手动填写的数据",k_autoTag:"自动",k_auto:"自动计算",k_allMonths:"全部工作（所有月份）",
+k_autoNote:"分数按每个人的全部工作汇总（可选择月份单独查看）· 第 1–4 项根据其负责的工单自动计算· 第 5–6 项由主管在考核窗口填写 · 点击卡片或行查看详情",
 k_empty2:"暂无指定负责人的工单。记录工单并填写负责人后，系统会自动计算 KPI。",
 k_missing:"第 {list} 项缺少数据",k_partial:"按有数据的 {got} / {max} 分折算为 100 分 · 第 {list} 项仍缺数据",k_check:"需检查的工单：",k_noData:"本月暂无数据",
 ku_k1:"正确完整 / 主管已检查",ku_k2:"按 SLA 回复 / 全部工单",ku_k3:"完成 5 步的教学 / 教学次数",ku_k4:"记录完整 / 已开始处理的工单",
 ks_k1:"来源：每个工单的“回复质量检查”",ks_k2:"来源：报告时间 → 回复时间，按优先级比较（紧急 10 分钟，高 20 分钟，其他 60 分钟）· 未回复且已超时的计为超时",
 ks_k3:"来源：每个工单的教学清单",ks_k4:"来源：非“已受理”状态的工单须有报告人、渠道、类别、问题、优先级、负责人、回复和回复时间 · 已解决/已关闭的还须有永久方案",
-ks_k5:"填写月度知识测试分数",ks_k6:"主管根据证据勾选"}};
+ks_k5:"填写月度知识测试分数",ks_k6:"主管根据证据勾选",k_allWork:"全部工作",k_avgOf:"总体取 {n} 个月填写值的平均：{v}",k_noMonthly:"尚未按月填写 — 请选择月份后填写此项"}};
 for(const l in KT2)Object.assign(T[l],KT2[l]);
 const AB=["k1","k2","k3","k4"],SLA={urgent:10,high:20};
 const LOG_REQ=["reporter","channel","category","issue","priority","assignee","response","respondedAt"];
@@ -760,7 +760,7 @@ const logOk=x=>LOG_REQ.every(k=>String(x[k]??"").trim())&&(!["done","closed"].in
 const isMe=(x,emp)=>names(x.assignee).some(n=>n.toLowerCase()===emp.toLowerCase());
 // KPI items 1–4 straight from the logged cases
 function kAuto(emp,month){
-  const ts=emp&&month?items.filter(x=>!x.kpiExclude&&String(x.reportedAt||"").startsWith(month)&&isMe(x,emp)):[];
+  const ts=emp?items.filter(x=>!x.kpiExclude&&(!month||String(x.reportedAt||"").startsWith(month))&&isMe(x,emp)):[];
   const now=Date.now(),r={};
   const qa=ts.filter(x=>x.qa==="pass"||x.qa==="fail");r.k1={a:qa.filter(x=>x.qa==="pass").length,b:qa.length,bad:qa.filter(x=>x.qa==="fail")};
   const sl=[],late=[];
@@ -772,14 +772,22 @@ function kAuto(emp,month){
   const lg=ts.filter(x=>x.status!=="new"),lb=lg.filter(x=>!logOk(x));r.k4={a:lg.length-lb.length,b:lg.length,bad:lb};
   return r;
 }
-const kDoc=(emp,m)=>kpis.find(x=>String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase()&&x.month===m);
-function kVals(emp,month,man){const a=kAuto(emp,month),v={k5:man?man.k5:"",k6:man?man.k6:null};for(const k of AB){v[k+"a"]=a[k].a;v[k+"b"]=a[k].b}return{a,v}}
+const kDoc=(emp,m)=>kpis.find(x=>String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase()&&x.month===(m||"ALL"));
+// whole workload: items 5–6 use the average of what was entered month by month
+function kManual(emp,m){
+  if(m){const d=kDoc(emp,m);return d&&d.v}
+  const ds=kpis.filter(x=>x.month!=="ALL"&&x.v&&String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase());
+  const s5=ds.map(x=>num(x.v.k5)).filter(x=>x!=null),s6=ds.filter(x=>Array.isArray(x.v.k6)).map(x=>2*x.v.k6.filter(Boolean).length);
+  const avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:null;
+  return{k5:avg(s5)??"",k6p:avg(s6),n5:s5.length,n6:s6.length};
+}
+function kVals(emp,month,man){const a=kAuto(emp,month),v={k5:man?man.k5:"",k6:man?man.k6:null,k6p:man&&man.k6p!=null?man.k6p:null};for(const k of AB){v[k+"a"]=a[k].a;v[k+"b"]=a[k].b}return{a,v}}
 function kScore(v){const p=kPts(v),tot=kTotal(v);let got=0,max=0;KC.forEach((c,i)=>{if(p[i]!=null){got+=p[i];max+=c.w}});return{p,tot,got:trunc2(got),max,pct:tot!=null?tot:max?trunc2(got/max*100):null,miss:KC.map((c,i)=>p[i]==null?i+1:0).filter(Boolean).join(", ")}}
 $("kcrit").innerHTML=KC.map(c=>`<fieldset class="kc"><legend><span data-t="kc_${c.k}"></span><span class="pts" id="kp_${c.k}"></span></legend>
   ${c.t==="ab"?`<div class="auto full"><span class="atag" data-t="k_autoTag"></span><b id="ka_${c.k}"></b><span data-t="ku_${c.k}"></span></div><div class="codes full" id="kq_${c.k}"></div>`
-   :c.t==="pct"?`<label><span data-t="kl_k5"></span><input type="number" min="0" max="100" step="0.01" inputmode="decimal" name="k5"></label>`
-   :`<div class="chk">${[1,2,3,4,5].map(n=>`<label><input type="checkbox" name="k6"><span data-t="kr6_${n}"></span></label>`).join("")}</div>`}
-  <p class="hint" data-t="kh_${c.k}"></p><p class="hint" data-t="ks_${c.k}"></p>
+   :c.t==="pct"?`<label id="kin_k5"><span data-t="kl_k5"></span><input type="number" min="0" max="100" step="0.01" inputmode="decimal" name="k5"></label>`
+   :`<div class="chk" id="kin_k6">${[1,2,3,4,5].map(n=>`<label><input type="checkbox" name="k6"><span data-t="kr6_${n}"></span></label>`).join("")}</div>`}
+  ${c.t!=="ab"?`<p class="hint warn" id="km_${c.k}" hidden></p>`:""}<p class="hint" data-t="kh_${c.k}"></p><p class="hint" data-t="ks_${c.k}"></p>
   ${c.k==="k1"?`<p class="hint warn" id="kw1" hidden data-t="k_min10"></p>`:""}
   <label class="full"><span data-t="k_ev"></span><input name="e_${c.k}" data-tp="k_evph"></label></fieldset>`).join("");
 $("kcrit").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openById(b.dataset.open)});
@@ -788,7 +796,7 @@ function kPeople(){
   const all=[...Object.values(SH_DEF).flat(),...Object.values(shifts).flatMap(o=>SH_K.map(k=>typeof o[k]==="string"?o[k]:"")),...items.map(x=>x.assignee),...kpis.map(x=>x.employee)];
   $("kpeople").innerHTML=[...new Set(all.flatMap(names))].sort().map(n=>`<option value="${esc(n)}">`).join("");
 }
-function kRead(){return kVals(kf.employee.value.trim(),kf.month.value.trim(),{k5:kf.k5.value,k6:[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked)})}
+function kRead(){const emp=kf.employee.value.trim(),m=kf.month.value.trim();return kVals(emp,m,m?{k5:kf.k5.value,k6:[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked)}:kManual(emp,""))}
 function kCalc(){
   const{a,v}=kRead(),s=kScore(v),b=band(s.pct);
   KC.forEach((c,i)=>{$("kp_"+c.k).textContent=`${s.p[i]==null?"–":trunc2(s.p[i]).toFixed(2)} / ${c.w}`;
@@ -798,6 +806,8 @@ function kCalc(){
   $("kband").className="band b"+b;$("kband").textContent=b?t("kb_"+b):t("k_missing",{list:s.miss});$("kres").textContent=b?t("kr_"+b):"";
   $("kguide").textContent=[s.tot==null&&s.max?t("k_partial",{got:f2(s.got),max:s.max,list:s.miss}):"",b===5?t("k_low1"):b===6?t("k_low2"):""].filter(Boolean).join(" · ");
   $("kw1").hidden=!(a.k1.b<10);
+  const whole=!kf.month.value.trim();$("kin_k5").hidden=$("kin_k6").hidden=whole;$("km_k5").hidden=$("km_k6").hidden=!whole;
+  if(whole){const mm=kManual(kf.employee.value.trim(),"");$("km_k5").textContent=mm.n5?t("k_avgOf",{n:mm.n5,v:f2(num(mm.k5))+"%"}):t("k_noMonthly");$("km_k6").textContent=mm.n6?t("k_avgOf",{n:mm.n6,v:f2(mm.k6p)+" / 10"}):t("k_noMonthly")}
   const na=kf.notifiedAt.value;$("kdue").textContent=/^\d{4}-\d\d-\d\d$/.test(na)?t("k_due",{d:addWd(na,5).toLocaleDateString(T[L].loc,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}):"";
 }
 kf.addEventListener("input",kCalc);
@@ -811,7 +821,7 @@ function kLoadManual(x){
 }
 function kOpen(emp,month){
   kf.reset();kFill();$("kmsg").textContent="";kPeople();
-  emp=emp||kWho||"";month=month||kMon||ymd(new Date()).slice(0,7);
+  emp=emp||kWho||"";if(month==null)month=kMon;
   kEd=kDoc(emp,month)||null;$("ktitle").textContent=t("k_win");
   kf.employee.value=emp;kf.month.value=month;kLoadManual(kEd);
   for(const el of kf.elements)if(el.name)el.disabled=!canWrite;$("ksave").hidden=!canWrite;
@@ -823,7 +833,7 @@ kf.addEventListener("submit",async e=>{
   e.preventDefault();if(!db){$("kmsg").textContent=t("m_noDb");return}
   const emp=kf.employee.value.trim(),m=kf.month.value.trim(),{v}=kRead(),auto={};for(const k of AB){auto[k+"a"]=v[k+"a"];auto[k+"b"]=v[k+"b"]}
   const ev={};for(const c of KC)ev[c.k]=kf["e_"+c.k].value.trim();
-  const d={employee:emp,month:m,evaluator:kf.evaluator.value.trim(),status:kf.status.value,v:{k5:num(v.k5)??"",k6:v.k6},auto,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),score:kScore(v).pct,updatedAt:Date.now()};
+  const d={employee:emp,month:m||"ALL",evaluator:kf.evaluator.value.trim(),status:kf.status.value,v:m?{k5:num(v.k5)??"",k6:v.k6}:{},auto,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),score:kScore(v).pct,updatedAt:Date.now()};
   kEd=kDoc(emp,m)||null;$("ksave").disabled=true;$("kmsg").textContent=t("m_saving");
   try{if(kEd)await db.doc("kpi/"+kEd._id).update(d);else{d.createdAt=Date.now();await db.collection("kpi").add(d)}$("kdlg").close()}
   catch(err){$("kmsg").textContent=t(err&&err.code==="invalid_argument"?"m_readonly":"m_saveFail")}
@@ -833,18 +843,19 @@ $("kdel").addEventListener("click",async()=>{
   const b=$("kdel");if(b.textContent!==t("delConfirm")){b.textContent=t("delConfirm");return}
   try{await db.doc("kpi/"+kEd._id).delete();kEd=null;kLoadManual(null);kCalc()}catch(e){$("kmsg").textContent=t("m_delFail")}
 });
-// every employee × month that has cases or a saved evaluation
+// one row per person: their whole workload, or only the month picked in the filter
 function kRows(){
-  const map=new Map(),add=(emp,m)=>{emp=String(emp||"").trim();if(!emp||!/^\d{4}-\d\d$/.test(m||""))return;const k=m+"|"+emp.toLowerCase();if(!map.has(k))map.set(k,{emp,month:m})};
+  const map=new Map(),add=(emp,m)=>{emp=String(emp||"").trim();if(!emp||(kMon&&m!==kMon))return;const mm=kMon?m:"",k=mm+"|"+emp.toLowerCase();if(!map.has(k))map.set(k,{emp,month:mm})};
   for(const x of items)if(!x.kpiExclude)for(const n of names(x.assignee))add(n,String(x.reportedAt||"").slice(0,7));
-  for(const d of kpis)add(d.employee,d.month);
-  return[...map.values()].map(r=>{const doc=kDoc(r.emp,r.month),{a,v}=kVals(r.emp,r.month,doc&&doc.v);return Object.assign(r,{doc,a,v},kScore(v))})
-    .sort((x,y)=>y.month.localeCompare(x.month)||x.emp.localeCompare(y.emp));
+  for(const d of kpis)add(d.employee,d.month==="ALL"?"":d.month);
+  return[...map.values()].map(r=>{const doc=kDoc(r.emp,r.month),{a,v}=kVals(r.emp,r.month,kManual(r.emp,r.month));return Object.assign(r,{doc,a,v},kScore(v))})
+    .sort((x,y)=>x.emp.localeCompare(y.emp));
 }
 function renderKpi(){
-  const all=kErr||!db?[]:kRows();
-  const emps=[...new Set(all.map(r=>r.emp))].sort(),months=[...new Set(all.map(r=>r.month))].sort().reverse();
-  if(kWho&&!emps.includes(kWho))kWho="";if(kMon&&!months.includes(kMon))kMon="";
+  const months=[...new Set([...items.filter(x=>!x.kpiExclude&&x.assignee).map(x=>String(x.reportedAt||"").slice(0,7)),...kpis.map(x=>x.month)].filter(m=>/^\d{4}-\d\d$/.test(m||"")))].sort().reverse();
+  if(kMon&&!months.includes(kMon))kMon="";
+  const all=kErr||!db?[]:kRows(),emps=[...new Set(all.map(r=>r.emp))].sort();
+  if(kWho&&!emps.includes(kWho))kWho="";
   const list=all.filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon));
   const latest=new Map();for(const r of list)if(!latest.has(r.emp))latest.set(r.emp,r);
   const score=r=>`${f2(r.pct)}<small> / 100</small>`;
@@ -886,7 +897,7 @@ async function kCsv(){
   const cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   const head=[t("k_hMonth"),t("k_hEmp"),t("k_evaluator"),...KC.map(c=>t("kc_"+c.k)),t("k_hTot"),t("k_hRes"),t("k_hProb"),t("k_status"),t("k_notified"),t("k_review")];
   const rows=kRows().filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon)).map(r=>{const b=band(r.pct),d=r.doc||{};
-    return [r.month,r.emp,d.evaluator,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.pct==null?"":r.pct.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",r.doc?tr(KST,"KST",d.status):t("k_auto"),d.notifiedAt,d.review]});
+    return [monL(r.month),r.emp,d.evaluator,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.pct==null?"":r.pct.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",r.doc?tr(KST,"KST",d.status):t("k_auto"),d.notifiedAt,d.review]});
   const csv="﻿"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
   try{await downloads.save({filename:`helpdesk-kpi-${ymd(new Date())}.csv`,data:new Blob([csv],{type:"text/csv"})})}catch(e){}
 }
