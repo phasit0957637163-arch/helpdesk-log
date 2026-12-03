@@ -164,6 +164,13 @@ td.tot{font-weight:600;font-size:16px}
 .chk{grid-column:1/-1;display:grid;gap:8px}.chk label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
 .chk input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--pri)}
 .kfoot{grid-column:1/-1;position:sticky;bottom:0;background:var(--card);margin:0 -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line);display:grid;gap:8px;box-shadow:0 -10px 20px light-dark(rgb(40 50 120/.06),rgb(0 0 0/.3))}
+.lbl{font-size:14px;color:var(--mut);margin-bottom:6px}
+.auto{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.auto b{font-size:24px;font-weight:600}.auto span:last-child{color:var(--mut);font-size:14px}
+.atag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--gt);color:var(--g);font-weight:500}
+.codes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.code{border:1px solid var(--line);background:var(--ot);color:var(--o);border-radius:8px;padding:2px 8px;font-size:13px;cursor:pointer;font-weight:500}
+button.ks{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}button.ks:hover{outline:2px solid var(--line)}
+.ks b small{font-size:15px;color:var(--mut);font-weight:500}
 .ktot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.ktot b{font-size:30px;font-weight:600;margin:0 4px}.ktot .sm{color:var(--mut)}
 @media(max-width:700px){.kc{grid-template-columns:1fr}.nb{width:44px;height:44px}.lang button{width:36px}}
 @media(max-width:900px){.cal{grid-template-columns:1fr}.wd,.day.out{display:none}.day{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.dh{grid-column:1/-1}.dh .wdn{display:inline}}
@@ -262,6 +269,13 @@ td.tot{font-weight:600;font-size:16px}
   <label><span data-t="l_assignee"></span><input name="assignee" data-tp="ph_assignee"></label>
   <label class="full"><span data-t="l_resolution"></span><textarea name="resolution" data-tp="ph_resolution"></textarea></label>
   <label class="full"><span data-t="l_note"></span><input name="note" data-tp="ph_note"></label>
+  <fieldset class="kc full"><legend data-t="t_kpi"></legend>
+    <label><span data-t="t_qa"></span><select name="qa"></select></label>
+    <div class="chk" style="grid-column:auto;align-self:end"><label><input type="checkbox" name="kpiExclude"><span data-t="t_excl"></span></label></div>
+    <div class="full"><div class="lbl" data-t="t_teach"></div>
+      <div class="chk"><label><input type="checkbox" name="teach"><span data-t="t_teach1"></span></label><label><input type="checkbox" name="teach"><span data-t="t_teach2"></span></label><label><input type="checkbox" name="teach"><span data-t="t_teach3"></span></label><label><input type="checkbox" name="teach"><span data-t="t_teach4"></span></label><label><input type="checkbox" name="teach"><span data-t="t_teach5"></span></label></div></div>
+    <p class="hint" data-t="t_kpiHint"></p>
+  </fieldset>
   <div class="full">
     <div style="font-size:14px;color:var(--mut);margin-bottom:4px" data-t="l_pics"></div>
     <div class="drop" id="drop">
@@ -309,7 +323,7 @@ td.tot{font-weight:600;font-size:16px}
     <label class="full"><span data-t="k_review"></span><textarea name="review" data-tp="k_reviewph"></textarea></label>
   </fieldset>
   <div class="kfoot">
-    <div class="ktot"><span data-t="k_total"></span><b id="ktot"></b><span class="sm">/ 100</span><span id="kband" class="band"></span><span id="kres"></span></div>
+    <div class="ktot"><span data-t="k_total"></span><b id="ktot"></b><span class="sm" id="ktmax">/ 100</span><span id="kband" class="band"></span><span id="kres"></span></div>
     <p class="hint warn" id="kguide"></p>
     <div class="acts">
       <button type="button" class="btn del" id="kdel" hidden></button>
@@ -460,13 +474,14 @@ function applyLang(){
   if($("dlg").open){$("ftitle").textContent=editing?`${t("f_edit")} ${editing.code||""}`:t("f_new");$("del").textContent=t("del");renderPics()}
   if($("view").open)paintView();
   if($("sdlg").open)shTitle();
-  kFill();if($("kdlg").open){$("ktitle").textContent=t(kEd?"k_edit":"k_new");$("kdel").textContent=t("del");kCalc()}
+  kFill();if($("kdlg").open){$("ktitle").textContent=t("k_win");$("kdel").textContent=t("k_del");kCalc()}
   render();
 }
 function fillFormSelects(){
   const keep={channel:f.channel.value,category:f.category.value,priority:f.priority.value,status:f.status.value};
   f.channel.innerHTML=opts(CH_K,T[L].CH,keep.channel);f.category.innerHTML=opts(CAT_K,T[L].CAT,keep.category);
   f.priority.innerHTML=opts(PRI_K,T[L].PRI);f.status.innerHTML=opts(ST_K,T[L].ST);
+  const qa=f.qa.value;f.qa.innerHTML=opts(["","pass","fail"],T[L].QA);f.qa.value=qa;
   for(const k in keep)if(keep[k])f[k].value=keep[k];
 }
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===L)return;L=b.dataset.lang;try{localStorage.setItem("hd-lang",L)}catch(x){}applyLang()});
@@ -685,7 +700,7 @@ KST:["草稿","已通知员工","申请复核","已确认"]}};
 for(const l in KT)Object.assign(T[l],KT[l]);
 const KC=[{k:"k1",w:25,t:"ab"},{k:"k2",w:20,t:"ab"},{k:"k3",w:20,t:"ab"},{k:"k4",w:15,t:"ab"},{k:"k5",w:10,t:"pct"},{k:"k6",w:10,t:"chk"}];
 const KST=["draft","notified","review","final"],RANGES=["95.00–100.00","90.00–94.99","85.00–89.99","80.00–84.99","70.00–79.99"];
-let kpis=[],kEd=null,kWho="",kErr="";
+let kpis=[],kEd=null,kWho="",kMon="",kErr="";
 const kf=$("kf");
 const num=v=>{if(v===""||v==null)return null;const n=Number(v);return isFinite(n)?n:null};
 const trunc2=n=>Math.floor(n*100+1e-6)/100;   // never round up into a higher band
@@ -694,89 +709,157 @@ function kPts(v){
   return KC.map(c=>{
     if(c.t==="ab"){const a=num(v[c.k+"a"]),b=num(v[c.k+"b"]);return a==null||b==null||b<=0||a<0||a>b?null:c.w*a/b}
     if(c.t==="pct"){const s=num(v.k5);return s==null||s<0||s>100?null:c.w*s/100}
-    return 2*(Array.isArray(v.k6)?v.k6.filter(Boolean).length:0);
+    return Array.isArray(v.k6)?2*v.k6.filter(Boolean).length:null;
   });
 }
 const kTotal=v=>{const p=kPts(v||{});return p.some(x=>x==null)?null:trunc2(p.reduce((a,b)=>a+b,0))};
 const band=s=>s==null?0:s>=95?1:s>=90?2:s>=85?3:s>=80?4:s>=70?5:6;
 const addWd=(s,n)=>{const d=parseYmd(s);while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n--}return d};
 const monL=m=>{if(!/^\d{4}-\d\d$/.test(m||""))return m||"";const[y,mm]=m.split("-");return new Date(+y,+mm-1,1).toLocaleDateString(T[L].loc,{month:"short",year:"numeric"})};
+const KT2={
+th:{t_kpi:"ข้อมูลสำหรับ KPI ของผู้รับผิดชอบ",t_qa:"ผลตรวจคุณภาพคำตอบ (หัวหน้างาน)",QA:["ยังไม่ตรวจ","ถูกต้องครบถ้วน","ไม่ถูกต้อง / ไม่ครบ"],
+t_excl:"ไม่นับเคสนี้ใน KPI (ไม่ได้รับมอบหมาย ไม่มีสิทธิ์เข้าถึง หรือยังไม่ได้รับการอบรม)",t_teach:"มีการสอน / แนะนำการใช้ระบบในเคสนี้ (ติ๊กข้อที่ทำ)",
+t_teach1:"อธิบายเป้าหมาย",t_teach2:"สาธิตขั้นตอนถูกต้อง",t_teach3:"ให้ผู้ใช้ทดลอง",t_teach4:"ตรวจความเข้าใจ",t_teach5:"สรุปหรือส่งคู่มือ",
+t_kpiHint:"ส่วนนี้ใช้คำนวณ KPI ของผู้รับผิดชอบโดยอัตโนมัติ ไม่บังคับกรอก",
+k_win:"หน้าต่างการประเมิน KPI",k_del:"ลบข้อมูลที่กรอกเอง",k_autoTag:"อัตโนมัติ",k_auto:"คำนวณอัตโนมัติ",k_allMonths:"ทุกเดือน",
+k_autoNote:"หัวข้อ 1–4 คำนวณอัตโนมัติจากเคสที่บันทึก (ตามผู้รับผิดชอบและเดือนที่แจ้ง) · หัวข้อ 5–6 หัวหน้างานกรอกในหน้าต่างประเมิน · คลิกการ์ดหรือแถวเพื่อดูรายละเอียด",
+k_empty2:"ยังไม่มีเคสที่ระบุผู้รับผิดชอบ เมื่อบันทึกเคสพร้อมชื่อผู้รับผิดชอบ ระบบจะคำนวณ KPI ให้อัตโนมัติ",
+k_missing:"ยังขาดข้อมูลหัวข้อ {list}",k_partial:"(คะแนนจากหัวข้อที่มีข้อมูล)",k_check:"เคสที่ควรตรวจ:",k_noData:"ยังไม่มีข้อมูลในเดือนนี้",
+ku_k1:"เคสที่ถูกต้องครบถ้วน / เคสที่หัวหน้าตรวจแล้ว",ku_k2:"Ticket ที่ตอบทัน SLA / Ticket ทั้งหมด",ku_k3:"ครั้งที่สอนครบ 5 ข้อ / ครั้งที่มีการสอน",ku_k4:"Ticket ที่บันทึกครบ / Ticket ที่เริ่มดำเนินการแล้ว",
+ks_k1:"ที่มา: ช่อง “ผลตรวจคุณภาพคำตอบ” ในแต่ละเคส",ks_k2:"ที่มา: เวลาแจ้ง → เวลาตอบกลับ เทียบความเร่งด่วน (ด่วนมาก = วิกฤต 10 นาที, สูง 20 นาที, อื่นๆ 60 นาที) · เคสที่ยังไม่ตอบและเลยเวลาแล้วนับว่าไม่ทัน",
+ks_k3:"ที่มา: Checklist การสอนในแต่ละเคส",ks_k4:"ที่มา: เคสที่ไม่ใช่สถานะ “รับเรื่องแล้ว” ต้องมีผู้แจ้ง ช่องทาง หมวดหมู่ ปัญหา ความเร่งด่วน ผู้รับผิดชอบ การตอบกลับ และเวลาตอบกลับ · เคสที่เสร็จ/ปิดต้องมีวิธีแก้ถาวร",
+ks_k5:"กรอกคะแนนทดสอบความรู้ประจำเดือน",ks_k6:"หัวหน้างานติ๊กตามหลักฐาน"},
+en:{t_kpi:"KPI data for the assignee",t_qa:"Answer quality check (supervisor)",QA:["Not checked","Correct & complete","Incorrect / incomplete"],
+t_excl:"Exclude this case from KPI (not assigned, no access, or not yet trained)",t_teach:"Teaching / system guidance given in this case (tick what was done)",
+t_teach1:"Explained the goal",t_teach2:"Demonstrated correctly",t_teach3:"Let the user try",t_teach4:"Checked understanding",t_teach5:"Summarized or sent a manual",
+t_kpiHint:"Used to calculate the assignee's KPI automatically. Optional.",
+k_win:"KPI evaluation window",k_del:"Delete manual entries",k_autoTag:"Auto",k_auto:"Auto-calculated",k_allMonths:"All months",
+k_autoNote:"Items 1–4 are calculated automatically from logged cases (by assignee and report month) · items 5–6 are entered by the supervisor in the evaluation window · click a card or row for details",
+k_empty2:"No cases with an assignee yet. Once cases are logged with an assignee, KPI is calculated automatically.",
+k_missing:"Missing data for item {list}",k_partial:"(score from items with data)",k_check:"Cases to check:",k_noData:"No data this month yet",
+ku_k1:"correct & complete / checked by supervisor",ku_k2:"replied within SLA / all tickets",ku_k3:"sessions with all 5 steps / sessions",ku_k4:"fully logged / tickets in progress or later",
+ks_k1:"Source: the “answer quality check” field on each case",ks_k2:"Source: report time → reply time vs priority (urgent = critical 10 min, high 20 min, others 60 min) · unanswered cases past the limit count as late",
+ks_k3:"Source: the teaching checklist on each case",ks_k4:"Source: cases past “Received” need reporter, channel, category, issue, priority, assignee, reply and reply time · resolved/closed cases also need a permanent fix",
+ks_k5:"Enter the monthly knowledge test score",ks_k6:"Supervisor ticks based on evidence"},
+zh:{t_kpi:"负责人的 KPI 数据",t_qa:"回复质量检查（主管）",QA:["未检查","正确完整","不正确 / 不完整"],
+t_excl:"此工单不计入 KPI（未分配、无访问权限或尚未培训）",t_teach:"本工单中进行了系统使用教学 / 指导（勾选已完成的项）",
+t_teach1:"说明目标",t_teach2:"正确演示步骤",t_teach3:"让用户试操作",t_teach4:"检查理解",t_teach5:"总结或发送手册",
+t_kpiHint:"用于自动计算负责人的 KPI，可选填",
+k_win:"KPI 考核窗口",k_del:"删除手动填写的数据",k_autoTag:"自动",k_auto:"自动计算",k_allMonths:"全部月份",
+k_autoNote:"第 1–4 项根据已记录的工单自动计算（按负责人和报告月份）· 第 5–6 项由主管在考核窗口填写 · 点击卡片或行查看详情",
+k_empty2:"暂无指定负责人的工单。记录工单并填写负责人后，系统会自动计算 KPI。",
+k_missing:"第 {list} 项缺少数据",k_partial:"（按有数据的项目计分）",k_check:"需检查的工单：",k_noData:"本月暂无数据",
+ku_k1:"正确完整 / 主管已检查",ku_k2:"按 SLA 回复 / 全部工单",ku_k3:"完成 5 步的教学 / 教学次数",ku_k4:"记录完整 / 已开始处理的工单",
+ks_k1:"来源：每个工单的“回复质量检查”",ks_k2:"来源：报告时间 → 回复时间，按优先级比较（紧急 10 分钟，高 20 分钟，其他 60 分钟）· 未回复且已超时的计为超时",
+ks_k3:"来源：每个工单的教学清单",ks_k4:"来源：非“已受理”状态的工单须有报告人、渠道、类别、问题、优先级、负责人、回复和回复时间 · 已解决/已关闭的还须有永久方案",
+ks_k5:"填写月度知识测试分数",ks_k6:"主管根据证据勾选"}};
+for(const l in KT2)Object.assign(T[l],KT2[l]);
+const AB=["k1","k2","k3","k4"],SLA={urgent:10,high:20};
+const LOG_REQ=["reporter","channel","category","issue","priority","assignee","response","respondedAt"];
+const logOk=x=>LOG_REQ.every(k=>String(x[k]??"").trim())&&(!["done","closed"].includes(x.status)||String(x.resolution??"").trim());
+const isMe=(x,emp)=>names(x.assignee).some(n=>n.toLowerCase()===emp.toLowerCase());
+// KPI items 1–4 straight from the logged cases
+function kAuto(emp,month){
+  const ts=emp&&month?items.filter(x=>!x.kpiExclude&&String(x.reportedAt||"").startsWith(month)&&isMe(x,emp)):[];
+  const now=Date.now(),r={};
+  const qa=ts.filter(x=>x.qa==="pass"||x.qa==="fail");r.k1={a:qa.filter(x=>x.qa==="pass").length,b:qa.length,bad:qa.filter(x=>x.qa==="fail")};
+  const sl=[],late=[];
+  for(const x of ts){const st=new Date(x.reportedAt).getTime();if(isNaN(st))continue;const lim=SLA[x.priority]||60;
+    if(x.respondedAt){const d=(new Date(x.respondedAt).getTime()-st)/60000;sl.push(x);if(!(d>=0&&d<=lim))late.push(x)}
+    else if((now-st)/60000>lim){sl.push(x);late.push(x)}}
+  r.k2={a:sl.length-late.length,b:sl.length,bad:late};
+  const te=ts.filter(x=>Array.isArray(x.teach)&&x.teach.some(Boolean)),tb=te.filter(x=>x.teach.filter(Boolean).length<5);r.k3={a:te.length-tb.length,b:te.length,bad:tb};
+  const lg=ts.filter(x=>x.status!=="new"),lb=lg.filter(x=>!logOk(x));r.k4={a:lg.length-lb.length,b:lg.length,bad:lb};
+  return r;
+}
+const kDoc=(emp,m)=>kpis.find(x=>String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase()&&x.month===m);
+function kVals(emp,month,man){const a=kAuto(emp,month),v={k5:man?man.k5:"",k6:man?man.k6:null};for(const k of AB){v[k+"a"]=a[k].a;v[k+"b"]=a[k].b}return{a,v}}
+function kScore(v){const p=kPts(v),tot=kTotal(v);let got=0,max=0;KC.forEach((c,i)=>{if(p[i]!=null){got+=p[i];max+=c.w}});return{p,tot,got:trunc2(got),max,miss:KC.map((c,i)=>p[i]==null?i+1:0).filter(Boolean).join(", ")}}
 $("kcrit").innerHTML=KC.map(c=>`<fieldset class="kc"><legend><span data-t="kc_${c.k}"></span><span class="pts" id="kp_${c.k}"></span></legend>
-  ${c.t==="ab"?["a","b"].map(s=>`<label><span data-t="kl_${c.k}${s}"></span><input type="number" min="0" step="1" inputmode="numeric" name="${c.k}${s}"></label>`).join("")
+  ${c.t==="ab"?`<div class="auto full"><span class="atag" data-t="k_autoTag"></span><b id="ka_${c.k}"></b><span data-t="ku_${c.k}"></span></div><div class="codes full" id="kq_${c.k}"></div>`
    :c.t==="pct"?`<label><span data-t="kl_k5"></span><input type="number" min="0" max="100" step="0.01" inputmode="decimal" name="k5"></label>`
    :`<div class="chk">${[1,2,3,4,5].map(n=>`<label><input type="checkbox" name="k6"><span data-t="kr6_${n}"></span></label>`).join("")}</div>`}
-  <p class="hint" data-t="kh_${c.k}"></p>
+  <p class="hint" data-t="kh_${c.k}"></p><p class="hint" data-t="ks_${c.k}"></p>
   ${c.k==="k1"?`<p class="hint warn" id="kw1" hidden data-t="k_min10"></p>`:""}
-  ${c.k==="k2"?`<div class="full"><button type="button" class="btn" id="kpull" data-t="k_pull"></button> <span class="hint" id="kpmsg" role="status"></span></div>`:""}
   <label class="full"><span data-t="k_ev"></span><input name="e_${c.k}" data-tp="k_evph"></label></fieldset>`).join("");
+$("kcrit").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openById(b.dataset.open)});
 function kFill(){const s=kf.status.value;kf.status.innerHTML=opts(KST,T[L].KST);kf.status.value=s||"draft"}
 function kPeople(){
   const all=[...Object.values(SH_DEF).flat(),...Object.values(shifts).flatMap(o=>SH_K.map(k=>typeof o[k]==="string"?o[k]:"")),...items.map(x=>x.assignee),...kpis.map(x=>x.employee)];
   $("kpeople").innerHTML=[...new Set(all.flatMap(names))].sort().map(n=>`<option value="${esc(n)}">`).join("");
 }
-function kRead(){const v={};for(const c of KC)if(c.t==="ab"){v[c.k+"a"]=kf[c.k+"a"].value;v[c.k+"b"]=kf[c.k+"b"].value}v.k5=kf.k5.value;v.k6=[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked);return v}
+function kRead(){return kVals(kf.employee.value.trim(),kf.month.value.trim(),{k5:kf.k5.value,k6:[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked)})}
 function kCalc(){
-  const v=kRead(),p=kPts(v),tot=kTotal(v),b=band(tot);
-  KC.forEach((c,i)=>$("kp_"+c.k).textContent=`${p[i]==null?"–":trunc2(p[i]).toFixed(2)} / ${c.w}`);
-  $("ktot").textContent=f2(tot);$("kband").className="band b"+b;$("kband").textContent=t("kb_"+b);$("kres").textContent=b?t("kr_"+b):"";
+  const{a,v}=kRead(),s=kScore(v),b=band(s.tot);
+  KC.forEach((c,i)=>{$("kp_"+c.k).textContent=`${s.p[i]==null?"–":trunc2(s.p[i]).toFixed(2)} / ${c.w}`;
+    if(c.t!=="ab")return;const r=a[c.k];$("ka_"+c.k).textContent=`${r.a} / ${r.b}`;
+    $("kq_"+c.k).innerHTML=r.bad.length?`<span class="hint" style="grid-column:auto">${esc(t("k_check"))}</span>`+r.bad.map(x=>`<button type="button" class="code" data-open="${esc(x._id)}">${esc(x.code||"?")}</button>`).join(""):r.b?"":`<span class="hint">${esc(t("k_noData"))}</span>`});
+  $("ktot").textContent=f2(s.tot!=null?s.tot:s.got);$("ktmax").textContent=s.tot!=null?"/ 100":`/ ${s.max} ${t("k_partial")}`;
+  $("kband").className="band b"+b;$("kband").textContent=b?t("kb_"+b):t("k_missing",{list:s.miss});$("kres").textContent=b?t("kr_"+b):"";
   $("kguide").textContent=b===5?t("k_low1"):b===6?t("k_low2"):"";
-  const k1b=num(v.k1b);$("kw1").hidden=!(k1b!=null&&k1b<10);
-  const bad=KC.some(c=>c.t==="ab"&&num(v[c.k+"a"])!=null&&num(v[c.k+"b"])!=null&&num(v[c.k+"a"])>num(v[c.k+"b"]));
-  if(bad)$("kmsg").textContent=t("k_bad");else if($("kmsg").textContent===t("k_bad"))$("kmsg").textContent="";
+  $("kw1").hidden=!(a.k1.b<10);
   const na=kf.notifiedAt.value;$("kdue").textContent=/^\d{4}-\d\d-\d\d$/.test(na)?t("k_due",{d:addWd(na,5).toLocaleDateString(T[L].loc,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}):"";
 }
 kf.addEventListener("input",kCalc);
-function kOpen(x){
-  kEd=x||null;kf.reset();kFill();$("kmsg").textContent="";$("kpmsg").textContent="";kPeople();
-  $("ktitle").textContent=t(x?"k_edit":"k_new");$("kdel").hidden=!x||!canWrite;$("kdel").textContent=t("del");
+function kLoadManual(x){
   const v=(x&&x.v)||{},ev=(x&&x.ev)||{};
-  kf.employee.value=x?x.employee||"":kWho;kf.month.value=x?x.month||"":ymd(new Date()).slice(0,7);kf.evaluator.value=x?x.evaluator||"":"";kf.status.value=x&&KST.includes(x.status)?x.status:"draft";
-  for(const c of KC){if(c.t==="ab"){kf[c.k+"a"].value=v[c.k+"a"]??"";kf[c.k+"b"].value=v[c.k+"b"]??""}kf["e_"+c.k].value=ev[c.k]||""}
+  kf.evaluator.value=x?x.evaluator||"":"";kf.status.value=x&&KST.includes(x.status)?x.status:"draft";
+  for(const c of KC)kf["e_"+c.k].value=ev[c.k]||"";
   kf.k5.value=v.k5??"";kf.querySelectorAll("[name=k6]").forEach((cb,i)=>cb.checked=!!(Array.isArray(v.k6)&&v.k6[i]));
   kf.notifiedAt.value=x?x.notifiedAt||"":"";kf.review.value=x?x.review||"":"";
-  for(const el of kf.elements)if(el.name)el.disabled=!canWrite;$("ksave").hidden=!canWrite;$("kpull").hidden=!canWrite;
+  $("kdel").hidden=!x||!canWrite;$("kdel").textContent=t("k_del");
+}
+function kOpen(emp,month){
+  kf.reset();kFill();$("kmsg").textContent="";kPeople();
+  emp=emp||kWho||"";month=month||kMon||ymd(new Date()).slice(0,7);
+  kEd=kDoc(emp,month)||null;$("ktitle").textContent=t("k_win");
+  kf.employee.value=emp;kf.month.value=month;kLoadManual(kEd);
+  for(const el of kf.elements)if(el.name)el.disabled=!canWrite;$("ksave").hidden=!canWrite;
   kCalc();$("kdlg").showModal();
 }
-$("kpull").addEventListener("click",()=>{
-  const who=kf.employee.value.trim(),m=kf.month.value;
-  if(!who||!m){$("kpmsg").textContent=t("k_pullNeed");return}
-  const ts=items.filter(x=>String(x.reportedAt||"").startsWith(m)&&names(x.assignee).some(n=>n.toLowerCase()===who.toLowerCase()));
-  if(!ts.length){$("kpmsg").textContent=t("k_pull0",{name:who});return}
-  const lim={urgent:10,high:20};
-  const ok=ts.filter(x=>{if(!x.respondedAt)return false;const d=(new Date(x.respondedAt)-new Date(x.reportedAt))/60000;return d>=0&&d<=(lim[x.priority]||60)}).length;
-  kf.k2a.value=ok;kf.k2b.value=ts.length;$("kpmsg").textContent=t("k_pulled",{n:ts.length,ok});kCalc();
-});
+["employee","month"].forEach(n=>kf[n].addEventListener("change",()=>{kEd=kDoc(kf.employee.value.trim(),kf.month.value.trim())||null;kLoadManual(kEd);kCalc()}));
 $("kcancel").addEventListener("click",()=>$("kdlg").close());
 kf.addEventListener("submit",async e=>{
   e.preventDefault();if(!db){$("kmsg").textContent=t("m_noDb");return}
-  const raw=kRead(),v={};for(const k in raw)v[k]=k==="k6"?raw[k]:(num(raw[k])??"");
+  const emp=kf.employee.value.trim(),m=kf.month.value.trim(),{v}=kRead(),auto={};for(const k of AB){auto[k+"a"]=v[k+"a"];auto[k+"b"]=v[k+"b"]}
   const ev={};for(const c of KC)ev[c.k]=kf["e_"+c.k].value.trim();
-  const d={employee:kf.employee.value.trim(),month:kf.month.value.trim(),evaluator:kf.evaluator.value.trim(),status:kf.status.value,v,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),updatedAt:Date.now()};
-  $("ksave").disabled=true;$("kmsg").textContent=t("m_saving");
+  const d={employee:emp,month:m,evaluator:kf.evaluator.value.trim(),status:kf.status.value,v:{k5:num(v.k5)??"",k6:v.k6},auto,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),updatedAt:Date.now()};
+  kEd=kDoc(emp,m)||null;$("ksave").disabled=true;$("kmsg").textContent=t("m_saving");
   try{if(kEd)await db.doc("kpi/"+kEd._id).update(d);else{d.createdAt=Date.now();await db.collection("kpi").add(d)}$("kdlg").close()}
   catch(err){$("kmsg").textContent=t(err&&err.code==="invalid_argument"?"m_readonly":"m_saveFail")}
   finally{$("ksave").disabled=false}
 });
 $("kdel").addEventListener("click",async()=>{
   const b=$("kdel");if(b.textContent!==t("delConfirm")){b.textContent=t("delConfirm");return}
-  try{await db.doc("kpi/"+kEd._id).delete();$("kdlg").close()}catch(e){$("kmsg").textContent=t("m_delFail")}
+  try{await db.doc("kpi/"+kEd._id).delete();kEd=null;kLoadManual(null);kCalc()}catch(e){$("kmsg").textContent=t("m_delFail")}
 });
+// every employee × month that has cases or a saved evaluation
+function kRows(){
+  const map=new Map(),add=(emp,m)=>{emp=String(emp||"").trim();if(!emp||!/^\d{4}-\d\d$/.test(m||""))return;const k=m+"|"+emp.toLowerCase();if(!map.has(k))map.set(k,{emp,month:m})};
+  for(const x of items)if(!x.kpiExclude)for(const n of names(x.assignee))add(n,String(x.reportedAt||"").slice(0,7));
+  for(const d of kpis)add(d.employee,d.month);
+  return[...map.values()].map(r=>{const doc=kDoc(r.emp,r.month),{a,v}=kVals(r.emp,r.month,doc&&doc.v);return Object.assign(r,{doc,a,v},kScore(v))})
+    .sort((x,y)=>y.month.localeCompare(x.month)||x.emp.localeCompare(y.emp));
+}
 function renderKpi(){
-  const emps=[...new Set(kpis.map(x=>x.employee).filter(Boolean))].sort();
-  if(kWho&&!emps.includes(kWho))kWho="";
-  const list=kpis.filter(x=>!kWho||x.employee===kWho).sort((a,b)=>String(b.month||"").localeCompare(String(a.month||""))||String(a.employee||"").localeCompare(String(b.employee||"")));
-  const sum=(kWho?[kWho]:emps).map(e=>{
-    const ts=kpis.filter(x=>x.employee===e).map(x=>kTotal(x.v)).filter(x=>x!=null);
-    const avg=ts.length?trunc2(ts.reduce((a,b)=>a+b,0)/ts.length):null,b=band(avg);
-    return `<div class="ks b${b}"><span class="nm">${esc(e)}</span><b>${f2(avg)}</b><span class="band">${esc(t("kb_"+b))}</span><small>${esc(t("k_avg",{n:ts.length}))}${b?" · "+esc(t("kr_"+b)):""}</small></div>`}).join("");
-  const msg=kErr?t(kErr):!db?t(emptyKey==="e_none"?"loading":emptyKey):list.length?"":t("k_empty");
-  const rows=list.map(x=>{const p=kPts(x.v||{}),tot=kTotal(x.v),b=band(tot);
-    return `<tr data-k="${esc(x._id)}" tabindex="0"><td class="id">${esc(monL(x.month))}</td><td>${esc(x.employee)}${x.evaluator?`<div class="orig">${esc(t("k_by"))} ${esc(x.evaluator)}</div>`:""}</td>${p.map(v=>`<td>${f2(v==null?null:trunc2(v))}</td>`).join("")}<td class="tot">${f2(tot)}</td><td><span class="band b${b}">${esc(t("kb_"+b))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${esc(tr(KST,"KST",x.status))}</td></tr>`}).join("");
+  const all=kErr||!db?[]:kRows();
+  const emps=[...new Set(all.map(r=>r.emp))].sort(),months=[...new Set(all.map(r=>r.month))].sort().reverse();
+  if(kWho&&!emps.includes(kWho))kWho="";if(kMon&&!months.includes(kMon))kMon="";
+  const list=all.filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon));
+  const latest=new Map();for(const r of list)if(!latest.has(r.emp))latest.set(r.emp,r);
+  const score=r=>`${f2(r.tot!=null?r.tot:r.got)}<small> / ${r.tot!=null?100:r.max}</small>`;
+  const sum=[...latest.values()].sort((x,y)=>x.emp.localeCompare(y.emp)).map(r=>{const b=band(r.tot);
+    return `<button type="button" class="ks b${b}" data-e="${esc(r.emp)}" data-m="${esc(r.month)}"><span class="nm">${esc(r.emp)} · ${esc(monL(r.month))}</span><b>${score(r)}</b><span class="band">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span><small>${esc(b?t("kr_"+b):t("k_partial"))}</small></button>`}).join("");
+  const msg=kErr?t(kErr):!db?t(emptyKey==="e_none"?"loading":emptyKey):list.length?"":t("k_empty2");
+  const rows=list.map(r=>{const b=band(r.tot);
+    return `<tr data-e="${esc(r.emp)}" data-m="${esc(r.month)}" tabindex="0"><td class="id">${esc(monL(r.month))}</td><td>${esc(r.emp)}${r.doc&&r.doc.evaluator?`<div class="orig">${esc(t("k_by"))} ${esc(r.doc.evaluator)}</div>`:""}</td>${KC.map((c,i)=>`<td>${f2(r.p[i]==null?null:trunc2(r.p[i]))}${c.t==="ab"?`<div class="orig">${r.a[c.k].a}/${r.a[c.k].b}</div>`:""}</td>`).join("")}<td class="tot">${r.tot!=null?f2(r.tot):`<span class="orig">${f2(r.got)} / ${r.max}</span>`}</td><td><span class="band b${b}">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${esc(r.doc?tr(KST,"KST",r.doc.status):t("k_auto"))}</td></tr>`}).join("");
   const refOpen=!!$("v-kpi").querySelector(".ref[open]");
   const refRes=[1,2,3,4,5,6].map(n=>`<tr><td>${esc(n<6?RANGES[n-1]:t("k_below70"))}</td><td><span class="band b${n}">${esc(t("kb_"+n))}</span></td><td>${esc(t("kr_"+n))}</td></tr>`).join("");
-  $("v-kpi").innerHTML=`<div class="kbar"><select id="kwho" aria-label="${esc(t("k_emp"))}"><option value="">${esc(t("sh_all"))}</option>${emps.map(e=>`<option${e===kWho?" selected":""}>${esc(e)}</option>`).join("")}</select>
-    ${downloads&&kpis.length?`<button class="btn" id="kcsv">${esc(t("csv"))}</button>`:""}
-    ${canWrite&&db&&!kErr?`<button class="add" id="kadd">${ico("plus")}<span>${esc(t("k_add"))}</span></button>`:""}</div>
+  $("v-kpi").innerHTML=`<div class="kbar"><select id="kwho" aria-label="${esc(t("k_emp"))}"><option value="">${esc(t("sh_all"))}</option>${emps.map(e=>`<option value="${esc(e)}"${e===kWho?" selected":""}>${esc(e)}</option>`).join("")}</select>
+    <select id="kmon" aria-label="${esc(t("k_month"))}"><option value="">${esc(t("k_allMonths"))}</option>${months.map(m=>`<option value="${m}"${m===kMon?" selected":""}>${esc(monL(m))}</option>`).join("")}</select>
+    ${downloads&&list.length?`<button class="btn" id="kcsv">${esc(t("csv"))}</button>`:""}
+    ${canWrite&&db&&!kErr?`<button class="add" id="kadd">${ico("plus")}<span>${esc(t("k_win"))}</span></button>`:""}</div>
+    ${kErr||!db?"":`<p class="note" style="margin:0 0 12px">${esc(t("k_autoNote"))}</p>`}
     ${sum?`<div class="ksum">${sum}</div>`:""}
     <div class="wrap"><table class="stack"><thead><tr><th>${esc(t("k_hMonth"))}</th><th>${esc(t("k_hEmp"))}</th>${KC.map(c=>`<th title="${esc(t("kc_"+c.k))}">${esc(t("kc_"+c.k).replace(/^(\d)\.\s.*\((\d+)\)$/,"$1 ($2)"))}</th>`).join("")}<th>${esc(t("k_hTot"))}</th><th>${esc(t("k_hRes"))}</th><th>${esc(t("k_status"))}</th></tr></thead>
     <tbody>${rows}</tbody></table>${msg?`<div class="empty">${esc(msg)}</div>`:""}</div>
@@ -795,15 +878,15 @@ function renderKpi(){
 $("v-kpi").addEventListener("click",e=>{
   if(e.target.closest("#kadd")){kOpen();return}
   if(e.target.closest("#kcsv")){kCsv();return}
-  const r=e.target.closest("tr[data-k]");if(r){const x=kpis.find(y=>y._id===r.dataset.k);if(x)kOpen(x)}
+  const r=e.target.closest("[data-e][data-m]");if(r)kOpen(r.dataset.e,r.dataset.m);
 });
-$("v-kpi").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-k]");if(r&&e.key==="Enter"){const x=kpis.find(y=>y._id===r.dataset.k);if(x)kOpen(x)}});
-$("v-kpi").addEventListener("change",e=>{if(e.target.id==="kwho"){kWho=e.target.value;render();$("kwho").focus()}});
+$("v-kpi").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-e]");if(r&&e.key==="Enter")kOpen(r.dataset.e,r.dataset.m)});
+$("v-kpi").addEventListener("change",e=>{if(e.target.id==="kwho")kWho=e.target.value;else if(e.target.id==="kmon")kMon=e.target.value;else return;const id=e.target.id;render();$(id).focus()});
 async function kCsv(){
   const cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   const head=[t("k_hMonth"),t("k_hEmp"),t("k_evaluator"),...KC.map(c=>t("kc_"+c.k)),t("k_hTot"),t("k_hRes"),t("k_hProb"),t("k_status"),t("k_notified"),t("k_review")];
-  const rows=kpis.filter(x=>!kWho||x.employee===kWho).map(x=>{const p=kPts(x.v||{}),tot=kTotal(x.v),b=band(tot);
-    return [x.month,x.employee,x.evaluator,...p.map(v=>v==null?"":trunc2(v).toFixed(2)),tot==null?"":tot.toFixed(2),t("kb_"+b),b?t("kr_"+b):"",tr(KST,"KST",x.status),x.notifiedAt,x.review]});
+  const rows=kRows().filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon)).map(r=>{const b=band(r.tot),d=r.doc||{};
+    return [r.month,r.emp,d.evaluator,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.tot==null?"":r.tot.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",r.doc?tr(KST,"KST",d.status):t("k_auto"),d.notifiedAt,d.review]});
   const csv="﻿"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
   try{await downloads.save({filename:`helpdesk-kpi-${ymd(new Date())}.csv`,data:new Blob([csv],{type:"text/csv"})})}catch(e){}
 }
@@ -832,7 +915,8 @@ const FIELDS=["reportedAt","reporter","channel","category","issue","original","p
 function openForm(x){
   editing=x||null;f.reset();$("fmsg").textContent="";
   $("ftitle").textContent=x?`${t("f_edit")} ${x.code||""}`:t("f_new");$("del").hidden=!x||!canWrite;$("del").textContent=t("del");
-  if(x){fillFormSelects();f.channel.innerHTML=opts(CH_K,T[L].CH,x.channel);f.category.innerHTML=opts(CAT_K,T[L].CAT,x.category);for(const k of FIELDS)f[k].value=x[k]||""}
+  if(x){fillFormSelects();f.channel.innerHTML=opts(CH_K,T[L].CH,x.channel);f.category.innerHTML=opts(CAT_K,T[L].CAT,x.category);for(const k of FIELDS)f[k].value=x[k]||"";
+    f.qa.value=["pass","fail"].includes(x.qa)?x.qa:"";f.kpiExclude.checked=!!x.kpiExclude;f.querySelectorAll("[name=teach]").forEach((c,i)=>c.checked=!!(Array.isArray(x.teach)&&x.teach[i]))}
   else{f.reportedAt.value=local(new Date());f.priority.value="mid";f.status.value="new"}
   for(const el of f.elements)if(el.name)el.disabled=!canWrite;$("save").hidden=!canWrite;
   fImgs.forEach(p=>p.url&&URL.revokeObjectURL(p.url));
@@ -880,6 +964,7 @@ $("view").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.ke
 f.addEventListener("submit",async e=>{
   e.preventDefault();if(!db){$("fmsg").textContent=t("m_noDb");return}
   const d={};for(const k of FIELDS)d[k]=f[k].value.trim();
+  d.qa=f.qa.value;d.kpiExclude=f.kpiExclude.checked;d.teach=[...f.querySelectorAll("[name=teach]")].map(c=>c.checked);
   d.updatedAt=Date.now();$("save").disabled=true;$("fmsg").textContent=t("m_saving");
   try{
     const ids=[],news=fImgs.filter(p=>p.file);let n=0;
@@ -928,7 +1013,7 @@ applyLang();
   const timer=setTimeout(()=>{note="n_slow";render()},10000);
   const unsub=db.collection("tickets").orderBy("reportedAt","desc").onSnapshot(s=>{
     if(!s.metadata.fromCache){clearTimeout(timer);if(note==="n_slow")note=canWrite?"n_default":"n_readonly"}
-    emptyKey="e_none";items=s.docs.map(d=>Object.assign({_id:d.id},d.data()));render();
+    emptyKey="e_none";items=s.docs.map(d=>Object.assign({_id:d.id},d.data()));render();if($("kdlg").open)kCalc();
   },err=>{clearTimeout(timer);emptyKey="i_loadFail";items=[];render()});
   db.collection("kpi").onSnapshot(s=>{kErr="";kpis=s.docs.map(d=>Object.assign({_id:d.id},d.data()));if(V==="kpi")render()},()=>{kErr="k_noAccess";kpis=[];if(V==="kpi")render()});
   db.collection("shifts").onSnapshot(s=>{shifts={};s.docs.forEach(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.id))shifts[d.id]=d.data()||{}});if(V==="shift")render()},()=>{});
