@@ -142,6 +142,30 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
 .sr .un{color:var(--mut);font-style:italic}
 .sr mark{background:var(--pri);color:#fff;border-radius:4px;padding:0 3px}
 .shn{font-size:13px;color:var(--mut);margin:12px 0 0;padding-left:1.2em}
+/* KPI */
+.kbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.kbar select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;flex:0 1 240px}
+.kbar .add{margin-left:auto}
+.ksum{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.ks{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;display:grid;gap:6px}
+.ks .nm{font-weight:600}.ks b{font-size:clamp(28px,4vw,36px);line-height:1.1;font-weight:600;color:var(--c)}.ks small{color:var(--mut);font-size:13px}
+.band{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;background:var(--t);color:var(--c);white-space:nowrap;justify-self:start}
+.b1,.b2{--c:var(--g);--t:var(--gt)}.b3,.b4{--c:var(--b);--t:var(--bt)}.b5{--c:var(--o);--t:var(--ot)}.b6{--c:var(--r);--t:var(--rt)}.b0{--c:var(--mut);--t:var(--line)}
+td.tot{font-weight:600;font-size:16px}
+.ref{margin-top:14px}.ref summary{cursor:pointer;font-weight:600;font-size:17px}
+.ref table{margin-top:8px}.ref h4{margin:18px 0 4px;font-size:15px;font-weight:600}
+.ref p{font-size:14px;color:var(--mut);margin:6px 0}
+#kdlg{width:min(900px,calc(100vw - 24px))}
+.kcrit{display:grid;gap:14px}
+.kc{grid-column:1/-1;border:1px solid var(--line);border-radius:16px;padding:10px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;min-width:0}
+.kc legend{padding:0 6px;font-weight:600;font-size:15px}
+.kc .pts{margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--bt);color:var(--b);font-size:14px;white-space:nowrap}
+.hint{grid-column:1/-1;font-size:13px;color:var(--mut);margin:0}.hint.warn{color:var(--o)}
+.chk{grid-column:1/-1;display:grid;gap:8px}.chk label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--pri)}
+.kfoot{grid-column:1/-1;position:sticky;bottom:0;background:var(--card);margin:0 -24px -24px;padding:12px 24px 16px;border-top:1px solid var(--line);display:grid;gap:8px;box-shadow:0 -10px 20px light-dark(rgb(40 50 120/.06),rgb(0 0 0/.3))}
+.ktot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.ktot b{font-size:30px;font-weight:600;margin:0 4px}.ktot .sm{color:var(--mut)}
+@media(max-width:700px){.kc{grid-template-columns:1fr}.nb{width:44px;height:44px}.lang button{width:36px}}
 @media(max-width:900px){.cal{grid-template-columns:1fr}.wd,.day.out{display:none}.day{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.dh{grid-column:1/-1}.dh .wdn{display:inline}}
 [hidden]{display:none!important}
 @media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -170,7 +194,8 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/></symbol>
  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
- <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.6 13.8-1.6 7.2 5-2.8 5 2.8-1.6-7.2"/></symbol>
+ <symbol id="i-img"viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
 </svg>
 <div class="app">
 <nav aria-label="Menu">
@@ -179,6 +204,7 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
   <button class="nb" data-v="list" data-ta="v_list"><svg class="i"><use href="#i-list"/></svg></button>
   <button class="nb" data-v="stats" data-ta="v_stats"><svg class="i"><use href="#i-chart"/></svg></button>
   <button class="nb" data-v="shift" data-ta="v_shift"><svg class="i"><use href="#i-cal"/></svg></button>
+  <button class="nb" data-v="kpi" data-ta="v_kpi"><svg class="i"><use href="#i-award"/></svg></button>
   <div class="lang" role="group" aria-label="Language / ภาษา / 语言">
     <button type="button" data-lang="th" lang="th">ไทย</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button>
   </div>
@@ -215,6 +241,7 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
 
 <section id="v-stats" hidden></section>
 <section id="v-shift" hidden></section>
+<section id="v-kpi" hidden></section>
 <p class="note" id="note"></p>
 </main>
 </div>
@@ -267,6 +294,33 @@ form input,form select,form textarea{min-height:44px;padding:8px 12px;border:1px
   </div>
 </form>
 </dialog>
+
+<dialog id="kdlg">
+<form id="kf">
+  <h2 id="ktitle"></h2>
+  <label><span data-t="k_emp"></span><input name="employee" required list="kpeople" autocomplete="off" data-tp="k_empph"></label>
+  <label><span data-t="k_month"></span><input type="month" name="month" required pattern="\d{4}-\d{2}" placeholder="YYYY-MM"></label>
+  <label><span data-t="k_evaluator"></span><input name="evaluator"></label>
+  <label><span data-t="k_status"></span><select name="status"></select></label>
+  <div id="kcrit" class="full kcrit"></div>
+  <fieldset class="kc"><legend data-t="k_s6"></legend>
+    <label><span data-t="k_notified"></span><input type="date" name="notifiedAt"></label>
+    <p class="hint" id="kdue" style="align-self:end"></p>
+    <label class="full"><span data-t="k_review"></span><textarea name="review" data-tp="k_reviewph"></textarea></label>
+  </fieldset>
+  <div class="kfoot">
+    <div class="ktot"><span data-t="k_total"></span><b id="ktot"></b><span class="sm">/ 100</span><span id="kband" class="band"></span><span id="kres"></span></div>
+    <p class="hint warn" id="kguide"></p>
+    <div class="acts">
+      <button type="button" class="btn del" id="kdel" hidden></button>
+      <span class="msg" id="kmsg" role="status"></span>
+      <button type="button" class="btn" id="kcancel" data-t="cancel"></button>
+      <button type="submit" class="btn pri" id="ksave" data-t="save"></button>
+    </div>
+  </div>
+</form>
+</dialog>
+<datalist id="kpeople"></datalist>
 
 <dialog id="view">
   <figure><img id="vimg" alt=""></figure>
@@ -371,7 +425,7 @@ const ST_K=["new","prog","wait","done","closed"],PRI_K=["low","mid","high","urge
 const COLS=[{k:"new",st:["new"],ico:"inbox"},{k:"prog",st:["prog"],ico:"gear"},{k:"wait",st:["wait"],ico:"hour"},{k:"done",st:["done","closed"],ico:"check"}];
 const colOf=s=>(COLS.find(c=>c.st.includes(s))||COLS[0]).k;
 let L="th",V="board";
-try{const s=localStorage.getItem("hd-lang");if(T[s])L=s;const v=localStorage.getItem("hd-view");if(["board","list","stats","shift"].includes(v))V=v}catch(e){}
+try{const s=localStorage.getItem("hd-lang");if(T[s])L=s;const v=localStorage.getItem("hd-view");if(["board","list","stats","shift","kpi"].includes(v))V=v}catch(e){}
 const t=(k,v)=>{let s=T[L][k]??T.th[k]??k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
 const tr=(keys,labels,val)=>{const i=keys.indexOf(val);return i<0?(val||""):T[L][labels][i]};
 const stL=v=>tr(ST_K,"ST",v),priL=v=>tr(PRI_K,"PRI",v),catL=v=>tr(CAT_K,"CAT",v),chL=v=>tr(CH_K,"CH",v);
@@ -406,6 +460,7 @@ function applyLang(){
   if($("dlg").open){$("ftitle").textContent=editing?`${t("f_edit")} ${editing.code||""}`:t("f_new");$("del").textContent=t("del");renderPics()}
   if($("view").open)paintView();
   if($("sdlg").open)shTitle();
+  kFill();if($("kdlg").open){$("ktitle").textContent=t(kEd?"k_edit":"k_new");$("kdel").textContent=t("del");kCalc()}
   render();
 }
 function fillFormSelects(){
@@ -426,8 +481,10 @@ function filtered(){
 function render(){
   document.querySelectorAll(".nb").forEach(b=>b.setAttribute("aria-current",b.dataset.v===V));
   $("v-board").hidden=V!=="board";$("v-list").hidden=V!=="list";$("v-stats").hidden=V!=="stats";$("v-shift").hidden=V!=="shift";
-  document.querySelector(".bar").hidden=document.querySelector(".search").hidden=V==="shift";
+  $("v-kpi").hidden=V!=="kpi";$("add").style.display=V==="kpi"?"none":"";
+  document.querySelector(".bar").hidden=document.querySelector(".search").hidden=V==="shift"||V==="kpi";
   $("fst").hidden=V==="board";$("csv").hidden=!downloads||V!=="list";
+  if(V==="kpi"){renderKpi();$("note").textContent=note==="n_default"||note==="n_readonly"?(canWrite&&db&&!kErr?t("k_hint"):""):t(note);return}
   if(V==="shift"){renderShift();$("note").textContent=note==="n_default"||note==="n_readonly"?(canWrite&&db?t("sh_hint"):""):t(note);return}
   const list=filtered();
   $("info").textContent=items.length?t("info",{n:list.length,m:items.length}):"";
@@ -544,6 +601,212 @@ sf.addEventListener("submit",async e=>{
 $("sreset").addEventListener("click",async()=>{
   try{await db.doc("shifts/"+shEd).delete();$("sdlg").close()}catch(err){$("smsg").textContent=t("m_saveFail")}
 });
+
+/* ---------- KPI (Application Helpdesk probation KPI, 100 points) ---------- */
+const KT={
+th:{v_kpi:"ประเมิน KPI",k_add:"ประเมิน KPI ใหม่",k_new:"ประเมิน KPI ใหม่",k_edit:"แก้ไขการประเมิน KPI",k_emp:"พนักงานที่ประเมิน",k_empph:"เช่น Toey",k_month:"เดือนที่ประเมิน",k_evaluator:"ผู้ประเมิน",k_status:"สถานะการประเมิน",
+k_by:"ประเมินโดย",k_avg:"เฉลี่ยจาก {n} เดือน",k_total:"คะแนน KPI รวม",k_empty:"ยังไม่มีการประเมิน กด “ประเมิน KPI ใหม่” เพื่อเริ่ม",k_noAccess:"ข้อมูล KPI ดูได้เฉพาะผู้มีสิทธิ์ Editor ขึ้นไป",k_hint:"คลิกแถวเพื่อแก้ไขการประเมิน",
+k_hMonth:"เดือน",k_hEmp:"พนักงาน",k_hTot:"รวม",
+kc_k1:"1. ความถูกต้องและการแก้ปัญหา (25)",kc_k2:"2. การตอบกลับตาม SLA (20)",kc_k3:"3. การสอนและแนะนำการใช้ระบบ (20)",kc_k4:"4. การบันทึกและติดตาม Ticket (15)",kc_k5:"5. ความรู้เกี่ยวกับระบบของบริษัท (10)",kc_k6:"6. ความรับผิดชอบและมาตรฐานงาน (10)",
+kl_k1a:"เคสที่ตอบถูกต้องครบถ้วน",kl_k1b:"เคสที่สุ่มตรวจ",kl_k2a:"Ticket ที่ตอบครั้งแรกทัน SLA",kl_k2b:"Ticket ที่ต้องตอบทั้งหมด",kl_k3a:"ครั้งที่สอนได้ครบตาม Checklist",kl_k3b:"ครั้งที่ประเมิน",
+kl_k4a:"Ticket ที่บันทึกครบ ติดตามและส่งต่อถูกต้อง",kl_k4b:"Ticket ที่ตรวจ",kl_k5:"คะแนนทดสอบความรู้รายเดือน (0–100%)",
+kh_k1:"คะแนน = 25 × เคสที่ตอบถูกต้องครบถ้วน ÷ เคสที่ตรวจ · สุ่มตรวจอย่างน้อย 10 เคส/เดือน",
+kh_k2:"คะแนน = 20 × Ticket ที่ตอบครั้งแรกทัน SLA ÷ Ticket ที่ต้องตอบทั้งหมด · SLA (นับเฉพาะช่วงที่ได้รับมอบหมาย): วิกฤต ≤ 10 นาที, สูง ≤ 20 นาที, ปกติ ≤ 60 นาที ถ้าไม่ระบุระดับให้ถือเป็นปกติ · ต้องเป็นคำตอบที่มีสาระ ไม่ใช่ข้อความอัตโนมัติ",
+kh_k3:"คะแนน = 20 × ครั้งที่สอนครบตาม Checklist ÷ ครั้งที่ประเมิน · Checklist: (1) อธิบายเป้าหมาย (2) สาธิตขั้นตอนถูกต้อง (3) ให้ผู้ใช้ทดลอง (4) ตรวจความเข้าใจ (5) สรุปหรือส่งคู่มือ โดยต้องมีหลักฐานการสอน",
+kh_k4:"คะแนน = 15 × Ticket ที่บันทึกข้อมูลครบ ติดตามและส่งต่อถูกต้อง ÷ Ticket ที่ตรวจ · เคสที่รอทีมพัฒนาหรือบุคคลภายนอกไม่ถือเป็นความผิดของ Helpdesk หากส่งต่อครบถ้วนและติดตามตามกำหนด",
+kh_k5:"คะแนน = 10 × คะแนนทดสอบ ÷ 100",kh_k6:"ประเมินตาม Checklist 5 ข้อ ข้อละ 2 คะแนน ต้องมีหลักฐานประกอบ",
+kr6_1:"รับงานตามตาราง",kr6_2:"อัปเดตสถานะตามกำหนด",kr6_3:"ส่งมอบงานครบ",kr6_4:"ปฏิบัติตามขั้นตอนความปลอดภัยข้อมูล",kr6_5:"สื่อสารสุภาพและประสานงานครบถ้วน",
+k_min10:"เกณฑ์กำหนดให้สุ่มตรวจอย่างน้อย 10 เคส/เดือน",k_bad:"จำนวนที่ผ่านต้องไม่มากกว่าจำนวนทั้งหมด",
+k_pull:"ดึงตัวเลขจาก Ticket ในระบบ",k_pullNeed:"กรอกชื่อพนักงานและเดือนก่อน",k_pull0:"ไม่พบ Ticket ที่ผู้รับผิดชอบชื่อ {name} ในเดือนนี้",k_pulled:"พบ {n} Ticket ตอบทัน SLA {ok} รายการ (คิดจากเวลาแจ้งถึงเวลาตอบกลับ ตรวจและแก้ได้)",
+k_ev:"หลักฐาน / หมายเหตุ",k_evph:"เช่น เลข Ticket, ลิงก์ Chat Log, รายงาน SLA",
+k_s6:"การแจ้งผลและทบทวนคะแนน",k_notified:"วันที่แจ้งคะแนนและหลักฐานให้พนักงาน",k_due:"ขอทบทวนได้ถึง {d} (5 วันทำการ ยังไม่หักวันหยุดนักขัตฤกษ์)",k_review:"บันทึกการทบทวน / เหตุผลการปรับคะแนนหรือยืนยันผล",k_reviewph:"ผู้ประเมินบันทึกไว้เป็นหลักฐาน",
+kb_0:"ยังกรอกไม่ครบ",kb_1:"ผ่านระดับดีเยี่ยม",kb_2:"ผ่านระดับดีมาก",kb_3:"ผ่านระดับดี",kb_4:"ผ่านมาตรฐาน",kb_5:"ไม่ผ่านเกณฑ์ปกติ",kb_6:"ต่ำกว่าเกณฑ์ขั้นต่ำ",
+kr_0:"–",kr_1:"ผ่านการทดลองงาน",kr_2:"ผ่านการทดลองงาน",kr_3:"ผ่านการทดลองงาน",kr_4:"ผ่านการทดลองงาน",kr_5:"พิจารณาแผนปรับปรุงหรือไม่ผ่านทดลองงาน",kr_6:"บริษัทอาจพิจารณายุติการจ้างตามกฎหมาย",
+k_low1:"คะแนน 70.00–79.99: ยังไม่ผ่านเกณฑ์ KPI สำหรับการผ่านทดลองงาน ให้หัวหน้างานพิจารณาแผนปรับปรุง การประเมินเพิ่มเติม หรือเสนอผลไม่ผ่านทดลองงานตามกระบวนการของบริษัท",
+k_low2:"คะแนนต่ำกว่า 70.00: ให้หัวหน้างานเสนอฝ่ายบุคคลพิจารณายุติการจ้างได้โดยไม่ต้องรอรอบประเมินถัดไป ทั้งนี้ต้องผ่านการตรวจสอบของฝ่ายบุคคลและฝ่ายกฎหมาย และเป็นไปตามกฎหมายแรงงานที่เกี่ยวข้อง",
+k_ref:"หลักเกณฑ์การประเมิน KPI ตำแหน่ง Application Helpdesk",k_refCrit:"เกณฑ์ KPI รวม 100 คะแนน",k_hTopic:"หัวข้อ",k_hW:"คะแนนเต็ม",k_hHow:"หลักเกณฑ์วัดผล",
+k_refRes:"ผลประเมินและผลการทดลองงาน",k_hScore:"คะแนน KPI รวม",k_hRes:"ผลประเมิน",k_hProb:"ผลของการทดลองงาน",k_below70:"ต่ำกว่า 70.00",
+k_round:"คะแนนรวมแสดงทศนิยม 2 ตำแหน่ง โดยไม่ปัดขึ้นเพื่อข้ามช่วงคะแนน",k_method:"ประเมินรายเดือนและสรุปผลก่อนครบระยะทดลองงาน โดยอ้างอิง Ticket, Chat Log, บันทึกการสอน, รายงาน SLA และหลักฐานการทำงานที่ตรวจสอบได้",
+k_excl:"ไม่ควรนำเคสที่ไม่ได้รับการมอบหมาย สิทธิ์เข้าถึง หรือการฝึกอบรมเพียงพอมาคิดคะแนน",k_refLow:"แนวทางกรณีคะแนนต่ำกว่าเกณฑ์",k_refRev:"การตรวจสอบและทบทวนคะแนน",
+k_rev:"แจ้งคะแนนและหลักฐานให้พนักงานตรวจสอบ เปิดโอกาสให้ขอทบทวนภายใน 5 วันทำการหลังได้รับผล และให้ผู้ประเมินบันทึกเหตุผลการปรับคะแนนหรือยืนยันผลไว้เป็นหลักฐาน การเปลี่ยนเกณฑ์ควรแจ้งก่อนเริ่มรอบประเมินใหม่",
+KST:["ร่าง","แจ้งพนักงานแล้ว","ขอทบทวน","ยืนยันผลแล้ว"]},
+en:{v_kpi:"KPI evaluation",k_add:"New KPI evaluation",k_new:"New KPI evaluation",k_edit:"Edit KPI evaluation",k_emp:"Employee",k_empph:"e.g. Toey",k_month:"Month evaluated",k_evaluator:"Evaluator",k_status:"Evaluation status",
+k_by:"By",k_avg:"Average of {n} months",k_total:"Total KPI score",k_empty:"No evaluations yet. Press “New KPI evaluation” to start.",k_noAccess:"KPI data is visible to Editors and above only",k_hint:"Click a row to edit an evaluation",
+k_hMonth:"Month",k_hEmp:"Employee",k_hTot:"Total",
+kc_k1:"1. Accuracy & problem solving (25)",kc_k2:"2. Response within SLA (20)",kc_k3:"3. Teaching & system guidance (20)",kc_k4:"4. Ticket logging & follow-up (15)",kc_k5:"5. Knowledge of company systems (10)",kc_k6:"6. Responsibility & work standards (10)",
+kl_k1a:"Cases answered correctly and completely",kl_k1b:"Cases sampled",kl_k2a:"Tickets with first reply within SLA",kl_k2b:"Tickets requiring a reply",kl_k3a:"Sessions meeting the checklist",kl_k3b:"Sessions evaluated",
+kl_k4a:"Tickets fully logged, followed up and forwarded correctly",kl_k4b:"Tickets checked",kl_k5:"Monthly knowledge test score (0–100%)",
+kh_k1:"Score = 25 × correct & complete cases ÷ cases checked · sample at least 10 cases/month",
+kh_k2:"Score = 20 × tickets first answered within SLA ÷ all tickets requiring a reply · SLA (assigned hours only): critical ≤ 10 min, high ≤ 20 min, normal ≤ 60 min; no level = normal · the reply must be substantive, not an auto-reply",
+kh_k3:"Score = 20 × sessions meeting the checklist ÷ sessions evaluated · Checklist: (1) explain the goal (2) demonstrate correctly (3) let the user try (4) check understanding (5) summarize or send a manual, with evidence",
+kh_k4:"Score = 15 × tickets fully logged, followed up and forwarded correctly ÷ tickets checked · cases waiting on developers or third parties are not Helpdesk's fault if forwarded completely and followed up on time",
+kh_k5:"Score = 10 × test score ÷ 100",kh_k6:"5-item checklist, 2 points each, with evidence",
+kr6_1:"Takes work per schedule",kr6_2:"Updates status on time",kr6_3:"Hands over work completely",kr6_4:"Follows data security procedures",kr6_5:"Communicates politely and coordinates fully",
+k_min10:"The criteria require sampling at least 10 cases per month",k_bad:"The passing count can't exceed the total",
+k_pull:"Fill from tickets in this app",k_pullNeed:"Enter the employee and month first",k_pull0:"No tickets assigned to {name} in this month",k_pulled:"Found {n} tickets, {ok} replied within SLA (report time to reply time — check and adjust)",
+k_ev:"Evidence / notes",k_evph:"e.g. ticket numbers, chat log link, SLA report",
+k_s6:"Result notice & review",k_notified:"Date score and evidence were shared",k_due:"Review may be requested until {d} (5 working days, public holidays not excluded)",k_review:"Review record / reason for adjusting or confirming",k_reviewph:"Recorded by the evaluator as evidence",
+kb_0:"Incomplete",kb_1:"Pass – excellent",kb_2:"Pass – very good",kb_3:"Pass – good",kb_4:"Pass – standard",kb_5:"Below normal criteria",kb_6:"Below minimum",
+kr_0:"–",kr_1:"Passes probation",kr_2:"Passes probation",kr_3:"Passes probation",kr_4:"Passes probation",kr_5:"Consider improvement plan or fail probation",kr_6:"Company may consider lawful termination",
+k_low1:"70.00–79.99: does not yet meet the KPI to pass probation. The supervisor considers an improvement plan, further evaluation, or proposes failing probation per company process.",
+k_low2:"Below 70.00: the supervisor may propose termination to HR without waiting for the next round, subject to HR and legal review and applicable labour law.",
+k_ref:"KPI criteria – Application Helpdesk",k_refCrit:"KPI criteria, 100 points",k_hTopic:"Topic",k_hW:"Points",k_hHow:"Measurement",
+k_refRes:"Evaluation result & probation outcome",k_hScore:"Total KPI score",k_hRes:"Result",k_hProb:"Probation outcome",k_below70:"Below 70.00",
+k_round:"Totals show 2 decimals and are never rounded up into a higher band",k_method:"Evaluate monthly and summarize before probation ends, using tickets, chat logs, teaching records, SLA reports and verifiable work evidence",
+k_excl:"Don't score cases the employee wasn't assigned, lacked access for, or wasn't adequately trained on",k_refLow:"When the score is below the criteria",k_refRev:"Score review",
+k_rev:"Share the score and evidence with the employee, allow a review request within 5 working days, and have the evaluator record the reason for any adjustment or confirmation. Announce criteria changes before a new round starts.",
+KST:["Draft","Shared with employee","Review requested","Confirmed"]},
+zh:{v_kpi:"KPI 考核",k_add:"新建 KPI 考核",k_new:"新建 KPI 考核",k_edit:"编辑 KPI 考核",k_emp:"被考核员工",k_empph:"例如 Toey",k_month:"考核月份",k_evaluator:"考核人",k_status:"考核状态",
+k_by:"考核人",k_avg:"{n} 个月平均",k_total:"KPI 总分",k_empty:"暂无考核，点击“新建 KPI 考核”开始",k_noAccess:"KPI 数据仅编辑者（Editor）及以上可查看",k_hint:"点击行可编辑考核",
+k_hMonth:"月份",k_hEmp:"员工",k_hTot:"总分",
+kc_k1:"1. 准确性与问题解决 (25)",kc_k2:"2. 按 SLA 回复 (20)",kc_k3:"3. 系统使用教学与指导 (20)",kc_k4:"4. 工单记录与跟进 (15)",kc_k5:"5. 公司系统知识 (10)",kc_k6:"6. 责任心与工作标准 (10)",
+kl_k1a:"回答正确完整的案例",kl_k1b:"抽查案例数",kl_k2a:"首次回复符合 SLA 的工单",kl_k2b:"需回复的工单总数",kl_k3a:"按清单完整教学的次数",kl_k3b:"考核次数",
+kl_k4a:"记录完整、跟进和转交正确的工单",kl_k4b:"检查的工单数",kl_k5:"月度知识测试分数 (0–100%)",
+kh_k1:"得分 = 25 × 正确完整案例 ÷ 抽查案例 · 每月至少抽查 10 个案例",
+kh_k2:"得分 = 20 × 首次回复符合 SLA 的工单 ÷ 需回复工单总数 · SLA（仅计值班时间）：紧急 ≤ 10 分钟，高 ≤ 20 分钟，普通 ≤ 60 分钟，未分级按普通 · 须为有实质内容的回复，而非自动回复",
+kh_k3:"得分 = 20 × 按清单完整教学次数 ÷ 考核次数 · 清单：(1) 说明目标 (2) 正确演示步骤 (3) 让用户试操作 (4) 检查理解 (5) 总结或发送手册，须有教学证据",
+kh_k4:"得分 = 15 × 记录完整、跟进和转交正确的工单 ÷ 检查的工单 · 等待开发团队或外部人员的案例，如转交完整并按时跟进，不算服务台过失",
+kh_k5:"得分 = 10 × 测试分数 ÷ 100",kh_k6:"按 5 项清单评估，每项 2 分，须有证据",
+kr6_1:"按排班接手工作",kr6_2:"按时更新状态",kr6_3:"完整交接工作",kr6_4:"遵守数据安全流程",kr6_5:"礼貌沟通并充分协调",
+k_min10:"标准要求每月至少抽查 10 个案例",k_bad:"合格数量不能大于总数",
+k_pull:"从本系统工单填入",k_pullNeed:"请先填写员工和月份",k_pull0:"本月没有负责人为 {name} 的工单",k_pulled:"找到 {n} 个工单，其中 {ok} 个符合 SLA（按报告时间到回复时间计算，可核对修改）",
+k_ev:"证据 / 备注",k_evph:"例如工单号、聊天记录链接、SLA 报告",
+k_s6:"结果通知与复核",k_notified:"向员工通知分数和证据的日期",k_due:"可申请复核至 {d}（5 个工作日，未扣除法定节假日）",k_review:"复核记录 / 调整或确认的理由",k_reviewph:"由考核人记录作为证据",
+kb_0:"未填写完整",kb_1:"优秀通过",kb_2:"很好通过",kb_3:"良好通过",kb_4:"达标通过",kb_5:"未达一般标准",kb_6:"低于最低标准",
+kr_0:"–",kr_1:"通过试用期",kr_2:"通过试用期",kr_3:"通过试用期",kr_4:"通过试用期",kr_5:"考虑改进计划或试用期不通过",kr_6:"公司可依法考虑终止雇佣",
+k_low1:"70.00–79.99：尚未达到通过试用期的 KPI 标准。主管可考虑改进计划、追加考核，或按公司流程提出试用期不通过。",
+k_low2:"低于 70.00：主管可向人事部提出终止雇佣，无需等待下一轮考核，但须经人事部和法务部审核，并符合相关劳动法。",
+k_ref:"Application Helpdesk 岗位 KPI 考核标准",k_refCrit:"KPI 标准，共 100 分",k_hTopic:"项目",k_hW:"满分",k_hHow:"衡量标准",
+k_refRes:"考核结果与试用期结果",k_hScore:"KPI 总分",k_hRes:"考核结果",k_hProb:"试用期结果",k_below70:"低于 70.00",
+k_round:"总分显示两位小数，不向上取整以跨越分数段",k_method:"按月考核并在试用期结束前汇总，依据工单、聊天记录、教学记录、SLA 报告及可核实的工作证据",
+k_excl:"未分配、无访问权限或未经充分培训的案例不应计分",k_refLow:"分数低于标准时的处理",k_refRev:"分数核对与复核",
+k_rev:"向员工通知分数和证据，允许在收到结果后 5 个工作日内申请复核，考核人须记录调整或确认的理由作为证据。标准变更应在新一轮考核开始前通知。",
+KST:["草稿","已通知员工","申请复核","已确认"]}};
+for(const l in KT)Object.assign(T[l],KT[l]);
+const KC=[{k:"k1",w:25,t:"ab"},{k:"k2",w:20,t:"ab"},{k:"k3",w:20,t:"ab"},{k:"k4",w:15,t:"ab"},{k:"k5",w:10,t:"pct"},{k:"k6",w:10,t:"chk"}];
+const KST=["draft","notified","review","final"],RANGES=["95.00–100.00","90.00–94.99","85.00–89.99","80.00–84.99","70.00–79.99"];
+let kpis=[],kEd=null,kWho="",kErr="";
+const kf=$("kf");
+const num=v=>{if(v===""||v==null)return null;const n=Number(v);return isFinite(n)?n:null};
+const trunc2=n=>Math.floor(n*100+1e-6)/100;   // never round up into a higher band
+const f2=n=>n==null?"–":n.toFixed(2);
+function kPts(v){
+  return KC.map(c=>{
+    if(c.t==="ab"){const a=num(v[c.k+"a"]),b=num(v[c.k+"b"]);return a==null||b==null||b<=0||a<0||a>b?null:c.w*a/b}
+    if(c.t==="pct"){const s=num(v.k5);return s==null||s<0||s>100?null:c.w*s/100}
+    return 2*(Array.isArray(v.k6)?v.k6.filter(Boolean).length:0);
+  });
+}
+const kTotal=v=>{const p=kPts(v||{});return p.some(x=>x==null)?null:trunc2(p.reduce((a,b)=>a+b,0))};
+const band=s=>s==null?0:s>=95?1:s>=90?2:s>=85?3:s>=80?4:s>=70?5:6;
+const addWd=(s,n)=>{const d=parseYmd(s);while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n--}return d};
+const monL=m=>{if(!/^\d{4}-\d\d$/.test(m||""))return m||"";const[y,mm]=m.split("-");return new Date(+y,+mm-1,1).toLocaleDateString(T[L].loc,{month:"short",year:"numeric"})};
+$("kcrit").innerHTML=KC.map(c=>`<fieldset class="kc"><legend><span data-t="kc_${c.k}"></span><span class="pts" id="kp_${c.k}"></span></legend>
+  ${c.t==="ab"?["a","b"].map(s=>`<label><span data-t="kl_${c.k}${s}"></span><input type="number" min="0" step="1" inputmode="numeric" name="${c.k}${s}"></label>`).join("")
+   :c.t==="pct"?`<label><span data-t="kl_k5"></span><input type="number" min="0" max="100" step="0.01" inputmode="decimal" name="k5"></label>`
+   :`<div class="chk">${[1,2,3,4,5].map(n=>`<label><input type="checkbox" name="k6"><span data-t="kr6_${n}"></span></label>`).join("")}</div>`}
+  <p class="hint" data-t="kh_${c.k}"></p>
+  ${c.k==="k1"?`<p class="hint warn" id="kw1" hidden data-t="k_min10"></p>`:""}
+  ${c.k==="k2"?`<div class="full"><button type="button" class="btn" id="kpull" data-t="k_pull"></button> <span class="hint" id="kpmsg" role="status"></span></div>`:""}
+  <label class="full"><span data-t="k_ev"></span><input name="e_${c.k}" data-tp="k_evph"></label></fieldset>`).join("");
+function kFill(){const s=kf.status.value;kf.status.innerHTML=opts(KST,T[L].KST);kf.status.value=s||"draft"}
+function kPeople(){
+  const all=[...Object.values(SH_DEF).flat(),...Object.values(shifts).flatMap(o=>SH_K.map(k=>typeof o[k]==="string"?o[k]:"")),...items.map(x=>x.assignee),...kpis.map(x=>x.employee)];
+  $("kpeople").innerHTML=[...new Set(all.flatMap(names))].sort().map(n=>`<option value="${esc(n)}">`).join("");
+}
+function kRead(){const v={};for(const c of KC)if(c.t==="ab"){v[c.k+"a"]=kf[c.k+"a"].value;v[c.k+"b"]=kf[c.k+"b"].value}v.k5=kf.k5.value;v.k6=[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked);return v}
+function kCalc(){
+  const v=kRead(),p=kPts(v),tot=kTotal(v),b=band(tot);
+  KC.forEach((c,i)=>$("kp_"+c.k).textContent=`${p[i]==null?"–":trunc2(p[i]).toFixed(2)} / ${c.w}`);
+  $("ktot").textContent=f2(tot);$("kband").className="band b"+b;$("kband").textContent=t("kb_"+b);$("kres").textContent=b?t("kr_"+b):"";
+  $("kguide").textContent=b===5?t("k_low1"):b===6?t("k_low2"):"";
+  const k1b=num(v.k1b);$("kw1").hidden=!(k1b!=null&&k1b<10);
+  const bad=KC.some(c=>c.t==="ab"&&num(v[c.k+"a"])!=null&&num(v[c.k+"b"])!=null&&num(v[c.k+"a"])>num(v[c.k+"b"]));
+  if(bad)$("kmsg").textContent=t("k_bad");else if($("kmsg").textContent===t("k_bad"))$("kmsg").textContent="";
+  const na=kf.notifiedAt.value;$("kdue").textContent=/^\d{4}-\d\d-\d\d$/.test(na)?t("k_due",{d:addWd(na,5).toLocaleDateString(T[L].loc,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}):"";
+}
+kf.addEventListener("input",kCalc);
+function kOpen(x){
+  kEd=x||null;kf.reset();kFill();$("kmsg").textContent="";$("kpmsg").textContent="";kPeople();
+  $("ktitle").textContent=t(x?"k_edit":"k_new");$("kdel").hidden=!x||!canWrite;$("kdel").textContent=t("del");
+  const v=(x&&x.v)||{},ev=(x&&x.ev)||{};
+  kf.employee.value=x?x.employee||"":kWho;kf.month.value=x?x.month||"":ymd(new Date()).slice(0,7);kf.evaluator.value=x?x.evaluator||"":"";kf.status.value=x&&KST.includes(x.status)?x.status:"draft";
+  for(const c of KC){if(c.t==="ab"){kf[c.k+"a"].value=v[c.k+"a"]??"";kf[c.k+"b"].value=v[c.k+"b"]??""}kf["e_"+c.k].value=ev[c.k]||""}
+  kf.k5.value=v.k5??"";kf.querySelectorAll("[name=k6]").forEach((cb,i)=>cb.checked=!!(Array.isArray(v.k6)&&v.k6[i]));
+  kf.notifiedAt.value=x?x.notifiedAt||"":"";kf.review.value=x?x.review||"":"";
+  for(const el of kf.elements)if(el.name)el.disabled=!canWrite;$("ksave").hidden=!canWrite;$("kpull").hidden=!canWrite;
+  kCalc();$("kdlg").showModal();
+}
+$("kpull").addEventListener("click",()=>{
+  const who=kf.employee.value.trim(),m=kf.month.value;
+  if(!who||!m){$("kpmsg").textContent=t("k_pullNeed");return}
+  const ts=items.filter(x=>String(x.reportedAt||"").startsWith(m)&&names(x.assignee).some(n=>n.toLowerCase()===who.toLowerCase()));
+  if(!ts.length){$("kpmsg").textContent=t("k_pull0",{name:who});return}
+  const lim={urgent:10,high:20};
+  const ok=ts.filter(x=>{if(!x.respondedAt)return false;const d=(new Date(x.respondedAt)-new Date(x.reportedAt))/60000;return d>=0&&d<=(lim[x.priority]||60)}).length;
+  kf.k2a.value=ok;kf.k2b.value=ts.length;$("kpmsg").textContent=t("k_pulled",{n:ts.length,ok});kCalc();
+});
+$("kcancel").addEventListener("click",()=>$("kdlg").close());
+kf.addEventListener("submit",async e=>{
+  e.preventDefault();if(!db){$("kmsg").textContent=t("m_noDb");return}
+  const raw=kRead(),v={};for(const k in raw)v[k]=k==="k6"?raw[k]:(num(raw[k])??"");
+  const ev={};for(const c of KC)ev[c.k]=kf["e_"+c.k].value.trim();
+  const d={employee:kf.employee.value.trim(),month:kf.month.value.trim(),evaluator:kf.evaluator.value.trim(),status:kf.status.value,v,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),updatedAt:Date.now()};
+  $("ksave").disabled=true;$("kmsg").textContent=t("m_saving");
+  try{if(kEd)await db.doc("kpi/"+kEd._id).update(d);else{d.createdAt=Date.now();await db.collection("kpi").add(d)}$("kdlg").close()}
+  catch(err){$("kmsg").textContent=t(err&&err.code==="invalid_argument"?"m_readonly":"m_saveFail")}
+  finally{$("ksave").disabled=false}
+});
+$("kdel").addEventListener("click",async()=>{
+  const b=$("kdel");if(b.textContent!==t("delConfirm")){b.textContent=t("delConfirm");return}
+  try{await db.doc("kpi/"+kEd._id).delete();$("kdlg").close()}catch(e){$("kmsg").textContent=t("m_delFail")}
+});
+function renderKpi(){
+  const emps=[...new Set(kpis.map(x=>x.employee).filter(Boolean))].sort();
+  if(kWho&&!emps.includes(kWho))kWho="";
+  const list=kpis.filter(x=>!kWho||x.employee===kWho).sort((a,b)=>String(b.month||"").localeCompare(String(a.month||""))||String(a.employee||"").localeCompare(String(b.employee||"")));
+  const sum=(kWho?[kWho]:emps).map(e=>{
+    const ts=kpis.filter(x=>x.employee===e).map(x=>kTotal(x.v)).filter(x=>x!=null);
+    const avg=ts.length?trunc2(ts.reduce((a,b)=>a+b,0)/ts.length):null,b=band(avg);
+    return `<div class="ks b${b}"><span class="nm">${esc(e)}</span><b>${f2(avg)}</b><span class="band">${esc(t("kb_"+b))}</span><small>${esc(t("k_avg",{n:ts.length}))}${b?" · "+esc(t("kr_"+b)):""}</small></div>`}).join("");
+  const msg=kErr?t(kErr):!db?t(emptyKey==="e_none"?"loading":emptyKey):list.length?"":t("k_empty");
+  const rows=list.map(x=>{const p=kPts(x.v||{}),tot=kTotal(x.v),b=band(tot);
+    return `<tr data-k="${esc(x._id)}" tabindex="0"><td class="id">${esc(monL(x.month))}</td><td>${esc(x.employee)}${x.evaluator?`<div class="orig">${esc(t("k_by"))} ${esc(x.evaluator)}</div>`:""}</td>${p.map(v=>`<td>${f2(v==null?null:trunc2(v))}</td>`).join("")}<td class="tot">${f2(tot)}</td><td><span class="band b${b}">${esc(t("kb_"+b))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${esc(tr(KST,"KST",x.status))}</td></tr>`}).join("");
+  const refOpen=!!$("v-kpi").querySelector(".ref[open]");
+  const refRes=[1,2,3,4,5,6].map(n=>`<tr><td>${esc(n<6?RANGES[n-1]:t("k_below70"))}</td><td><span class="band b${n}">${esc(t("kb_"+n))}</span></td><td>${esc(t("kr_"+n))}</td></tr>`).join("");
+  $("v-kpi").innerHTML=`<div class="kbar"><select id="kwho" aria-label="${esc(t("k_emp"))}"><option value="">${esc(t("sh_all"))}</option>${emps.map(e=>`<option${e===kWho?" selected":""}>${esc(e)}</option>`).join("")}</select>
+    ${downloads&&kpis.length?`<button class="btn" id="kcsv">${esc(t("csv"))}</button>`:""}
+    ${canWrite&&db&&!kErr?`<button class="add" id="kadd">${ico("plus")}<span>${esc(t("k_add"))}</span></button>`:""}</div>
+    ${sum?`<div class="ksum">${sum}</div>`:""}
+    <div class="wrap"><table class="stack"><thead><tr><th>${esc(t("k_hMonth"))}</th><th>${esc(t("k_hEmp"))}</th>${KC.map(c=>`<th title="${esc(t("kc_"+c.k))}">${esc(t("kc_"+c.k).replace(/^(\d)\.\s.*\((\d+)\)$/,"$1 ($2)"))}</th>`).join("")}<th>${esc(t("k_hTot"))}</th><th>${esc(t("k_hRes"))}</th><th>${esc(t("k_status"))}</th></tr></thead>
+    <tbody>${rows}</tbody></table>${msg?`<div class="empty">${esc(msg)}</div>`:""}</div>
+    <details class="box ref"${refOpen?" open":""}><summary>${esc(t("k_ref"))}</summary>
+      <p>${esc(t("k_method"))}</p>
+      <h4>${esc(t("k_refCrit"))}</h4>
+      <table class="stack"><thead><tr><th>${esc(t("k_hTopic"))}</th><th>${esc(t("k_hW"))}</th><th>${esc(t("k_hHow"))}</th></tr></thead><tbody>${KC.map(c=>`<tr><td>${esc(t("kc_"+c.k).replace(/\s*\(\d+\)$/,""))}</td><td>${c.w}</td><td>${esc(t("kh_"+c.k))}${c.k==="k6"?" — "+[1,2,3,4,5].map(n=>`(${n}) ${esc(t("kr6_"+n))}`).join(" "):""}</td></tr>`).join("")}</tbody></table>
+      <p>${esc(t("k_excl"))}</p>
+      <h4>${esc(t("k_refRes"))}</h4>
+      <table class="stack"><thead><tr><th>${esc(t("k_hScore"))}</th><th>${esc(t("k_hRes"))}</th><th>${esc(t("k_hProb"))}</th></tr></thead><tbody>${refRes}</tbody></table>
+      <p>${esc(t("k_round"))}</p>
+      <h4>${esc(t("k_refLow"))}</h4><p>${esc(t("k_low1"))}</p><p>${esc(t("k_low2"))}</p>
+      <h4>${esc(t("k_refRev"))}</h4><p>${esc(t("k_rev"))}</p>
+    </details>`;
+}
+$("v-kpi").addEventListener("click",e=>{
+  if(e.target.closest("#kadd")){kOpen();return}
+  if(e.target.closest("#kcsv")){kCsv();return}
+  const r=e.target.closest("tr[data-k]");if(r){const x=kpis.find(y=>y._id===r.dataset.k);if(x)kOpen(x)}
+});
+$("v-kpi").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-k]");if(r&&e.key==="Enter"){const x=kpis.find(y=>y._id===r.dataset.k);if(x)kOpen(x)}});
+$("v-kpi").addEventListener("change",e=>{if(e.target.id==="kwho"){kWho=e.target.value;render();$("kwho").focus()}});
+async function kCsv(){
+  const cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const head=[t("k_hMonth"),t("k_hEmp"),t("k_evaluator"),...KC.map(c=>t("kc_"+c.k)),t("k_hTot"),t("k_hRes"),t("k_hProb"),t("k_status"),t("k_notified"),t("k_review")];
+  const rows=kpis.filter(x=>!kWho||x.employee===kWho).map(x=>{const p=kPts(x.v||{}),tot=kTotal(x.v),b=band(tot);
+    return [x.month,x.employee,x.evaluator,...p.map(v=>v==null?"":trunc2(v).toFixed(2)),tot==null?"":tot.toFixed(2),t("kb_"+b),b?t("kr_"+b):"",tr(KST,"KST",x.status),x.notifiedAt,x.review]});
+  const csv="﻿"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
+  try{await downloads.save({filename:`helpdesk-kpi-${ymd(new Date())}.csv`,data:new Blob([csv],{type:"text/csv"})})}catch(e){}
+}
 
 /* ---------- open / drag ---------- */
 const openById=id=>{const x=items.find(y=>y._id===id);if(x)openForm(x)};
@@ -667,6 +930,7 @@ applyLang();
     if(!s.metadata.fromCache){clearTimeout(timer);if(note==="n_slow")note=canWrite?"n_default":"n_readonly"}
     emptyKey="e_none";items=s.docs.map(d=>Object.assign({_id:d.id},d.data()));render();
   },err=>{clearTimeout(timer);emptyKey="i_loadFail";items=[];render()});
+  db.collection("kpi").onSnapshot(s=>{kErr="";kpis=s.docs.map(d=>Object.assign({_id:d.id},d.data()));if(V==="kpi")render()},()=>{kErr="k_noAccess";kpis=[];if(V==="kpi")render()});
   db.collection("shifts").onSnapshot(s=>{shifts={};s.docs.forEach(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.id))shifts[d.id]=d.data()||{}});if(V==="shift")render()},()=>{});
 })();
 }
