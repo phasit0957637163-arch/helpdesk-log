@@ -171,6 +171,7 @@ td.tot{font-weight:600;font-size:16px}
 .code{border:1px solid var(--line);background:var(--ot);color:var(--o);border-radius:8px;padding:2px 8px;font-size:13px;cursor:pointer;font-weight:500}
 button.ks{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}button.ks:hover{outline:2px solid var(--line)}
 .ks b small{font-size:15px;color:var(--mut);font-weight:500}
+.k6r{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.k6r b{white-space:nowrap}
 .ktot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.ktot b{font-size:30px;font-weight:600;margin:0 4px}.ktot .sm{color:var(--mut)}
 @media(max-width:700px){.kc{grid-template-columns:1fr}.nb{width:44px;height:44px}.lang button{width:36px}}
 @media(max-width:900px){.cal{grid-template-columns:1fr}.wd,.day.out{display:none}.day{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr))}.dh{grid-column:1/-1}.dh .wdn{display:inline}}
@@ -314,14 +315,7 @@ button.ks{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}but
   <h2 id="ktitle"></h2>
   <label><span data-t="k_emp"></span><input name="employee" required list="kpeople" autocomplete="off" data-tp="k_empph"></label>
   <label><span data-t="k_month"></span><input type="month" name="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM"></label>
-  <label><span data-t="k_evaluator"></span><input name="evaluator"></label>
-  <label><span data-t="k_status"></span><select name="status"></select></label>
   <div id="kcrit" class="full kcrit"></div>
-  <fieldset class="kc"><legend data-t="k_s6"></legend>
-    <label><span data-t="k_notified"></span><input type="date" name="notifiedAt"></label>
-    <p class="hint" id="kdue" style="align-self:end"></p>
-    <label class="full"><span data-t="k_review"></span><textarea name="review" data-tp="k_reviewph"></textarea></label>
-  </fieldset>
   <div class="kfoot">
     <div class="ktot"><span data-t="k_total"></span><b id="ktot"></b><span class="sm" id="ktmax">/ 100</span><span id="kband" class="band"></span><span id="kres"></span></div>
     <p class="hint warn" id="kguide"></p>
@@ -474,7 +468,7 @@ function applyLang(){
   if($("dlg").open){$("ftitle").textContent=editing?`${t("f_edit")} ${editing.code||""}`:t("f_new");$("del").textContent=t("del");renderPics()}
   if($("view").open)paintView();
   if($("sdlg").open)shTitle();
-  kFill();if($("kdlg").open){$("ktitle").textContent=t("k_win");$("kdel").textContent=t("k_del");kCalc()}
+  if($("kdlg").open){$("ktitle").textContent=t("k_win");$("kdel").textContent=t("k_del");kCalc()}
   render();
 }
 function fillFormSelects(){
@@ -698,7 +692,7 @@ k_excl:"未分配、无访问权限或未经充分培训的案例不应计分",k
 k_rev:"向员工通知分数和证据，允许在收到结果后 5 个工作日内申请复核，考核人须记录调整或确认的理由作为证据。标准变更应在新一轮考核开始前通知。",
 KST:["草稿","已通知员工","申请复核","已确认"]}};
 for(const l in KT)Object.assign(T[l],KT[l]);
-const KC=[{k:"k1",w:25,t:"ab"},{k:"k2",w:20,t:"ab"},{k:"k3",w:20,t:"ab"},{k:"k4",w:15,t:"ab"},{k:"k5",w:10,t:"pct"},{k:"k6",w:10,t:"chk"}];
+const KC=[{k:"k1",w:25,t:"ab"},{k:"k2",w:20,t:"ab"},{k:"k3",w:20,t:"ab"},{k:"k4",w:15,t:"ab"},{k:"k5",w:10,t:"ab"},{k:"k6",w:10,t:"multi"}];
 const KST=["draft","notified","review","final"],RANGES=["95.00–100.00","90.00–94.99","85.00–89.99","80.00–84.99","70.00–79.99"];
 let kpis=[],kEd=null,kWho="",kMon="",kErr="";
 const kf=$("kf");
@@ -708,8 +702,7 @@ const f2=n=>n==null?"–":n.toFixed(2);
 function kPts(v){
   return KC.map(c=>{
     if(c.t==="ab"){const a=num(v[c.k+"a"]),b=num(v[c.k+"b"]);return a==null||b==null||b<=0||a<0||a>b?null:c.w*a/b}
-    if(c.t==="pct"){const s=num(v.k5);return s==null||s<0||s>100?null:c.w*s/100}
-    return v.k6p!=null?v.k6p:Array.isArray(v.k6)?2*v.k6.filter(Boolean).length:null;
+    return v.k6p!=null?v.k6p:null;
   });
 }
 const kTotal=v=>{const p=kPts(v||{});return p.some(x=>x==null)?null:trunc2(p.reduce((a,b)=>a+b,0))};
@@ -754,86 +747,105 @@ ks_k1:"来源：每个工单的“回复质量检查”",ks_k2:"来源：报告�
 ks_k3:"来源：每个工单的教学清单",ks_k4:"来源：非“已受理”状态的工单须有报告人、渠道、类别、问题、优先级、负责人、回复和回复时间 · 已解决/已关闭的还须有永久方案",
 ks_k5:"填写月度知识测试分数",ks_k6:"主管根据证据勾选",k_allWork:"全部工作",k_avgOf:"总体取 {n} 个月填写值的平均：{v}",k_noMonthly:"尚未按月填写 — 请选择月份后填写此项"}};
 for(const l in KT2)Object.assign(T[l],KT2[l]);
-const AB=["k1","k2","k3","k4"],SLA={urgent:10,high:20};
+// every KPI item is worked out from the logged cases and the shift schedule; the supervisor only adds comments
+const KT3={
+th:{kh_k1:"คะแนน = 25 × เคสที่แก้จบถูกต้อง ÷ เคสที่ต้องแก้",ku_k1:"เคสที่แก้จบ / เคสที่ต้องแก้",ks_k1:"ที่มา: เคสสถานะ “แก้ไขเสร็จแล้ว” หรือ “ปิดเคส” ÷ เคสทั้งหมดที่ไม่ได้รอฝ่ายอื่น (ไม่นับสถานะรอการตอบกลับ/รอฝ่ายเทคนิค) · ถ้าในเคสเลือกผลตรวจว่า “ไม่ถูกต้อง” จะไม่นับว่าแก้จบ",
+kh_k5:"คะแนน = 10 × เคสที่แก้จบได้เอง ÷ (เคสที่แก้จบ + เคสที่ต้องส่งต่อ)",ku_k5:"เคสที่แก้จบเอง / เคสที่แก้จบ + ส่งต่อ",ks_k5:"ที่มา (ใช้แทนการทดสอบความรู้): ยิ่งแก้จบได้เองโดยไม่ต้องส่งต่อ (สถานะรอการตอบกลับ/รอฝ่ายเทคนิค) คะแนนยิ่งสูง",
+kh_k6:"คะแนน = 10 × ค่าเฉลี่ยของ 5 ข้อ (เทียบเท่าข้อละ 2 คะแนน)",ks_k6:"ที่มา: ตรวจจากข้อมูลเคสและตารางกะ",
+ka6_1:"1. รับงานตามตาราง — เคสที่แจ้งเข้ามาในกะของตัวเอง",ka6_2:"2. อัปเดตสถานะตามกำหนด — ไม่ค้างสถานะ “รับเรื่องแล้ว” เกินเวลา SLA",ka6_3:"3. ส่งมอบงานครบ — เคสที่เสร็จ/ปิดมีวิธีแก้ถาวร",ka6_4:"4. ความปลอดภัยข้อมูล — ยังไม่มีข้อมูลในระบบ ให้คะแนนเต็มไว้",ka6_5:"5. สื่อสารและประสานงาน — เคสที่มีข้อความตอบกลับพร้อมเวลาตอบ",
+k_min10:"ข้อมูลยังน้อย (ต่ำกว่า 10 เคส) คะแนนอาจยังไม่สะท้อนผลงานจริง",k_ev:"ความคิดเห็นของหัวหน้างาน",k_evph:"ความคิดเห็นต่อหัวข้อนี้ (ไม่บังคับ)",k_del:"ลบความคิดเห็นทั้งหมด",k_cmt:"ความคิดเห็น",
+k_autoNote:"ทุกหัวข้อคำนวณอัตโนมัติจากงานทั้งหมดของแต่ละคน (เคสที่เป็นผู้รับผิดชอบ + ตารางกะ) หัวหน้างานไม่ต้องกรอกคะแนน ใส่ได้เฉพาะความคิดเห็น · เลือกเดือนเพื่อดูแยกรายเดือน · คลิกการ์ดหรือแถวเพื่อดูรายละเอียด",
+k_month:"ช่วงที่ดู (เว้นว่าง = งานทั้งหมด)"},
+en:{kh_k1:"Score = 25 × cases resolved correctly ÷ cases to resolve",ku_k1:"resolved / to resolve",ks_k1:"Source: cases “Resolved” or “Closed” ÷ all cases not waiting on others (“Awaiting reply / tech” excluded) · a case marked “Incorrect” in its quality check doesn't count as resolved",
+kh_k5:"Score = 10 × cases resolved on their own ÷ (resolved + handed off)",ku_k5:"resolved on own / resolved + handed off",ks_k5:"Source (in place of a knowledge test): the more cases resolved without handing off (“Awaiting reply / tech”), the higher",
+kh_k6:"Score = 10 × average of 5 checks (equal to 2 points each)",ks_k6:"Source: case data and the shift schedule",
+ka6_1:"1. Works per schedule — cases reported during their own shift",ka6_2:"2. Updates status on time — not left “Received” past the SLA",ka6_3:"3. Hands over completely — resolved/closed cases have a permanent fix",ka6_4:"4. Data security — no data in the app yet, full marks for now",ka6_5:"5. Communication — cases with a reply and reply time",
+k_min10:"Little data so far (under 10 cases); the score may not reflect real performance yet",k_ev:"Supervisor comment",k_evph:"Comment on this item (optional)",k_del:"Delete all comments",k_cmt:"Comments",
+k_autoNote:"Every item is calculated automatically from each person's whole workload (cases assigned to them + shift schedule). Supervisors don't enter scores, only comments · pick a month to see one month · click a card or row for details",
+k_month:"Period (leave empty = all work)"},
+zh:{kh_k1:"得分 = 25 × 正确解决的工单 ÷ 需解决的工单",ku_k1:"已解决 / 需解决",ks_k1:"来源：状态为“已解决”或“已关闭”的工单 ÷ 所有未等待他方的工单（不含“等待回复 / 等待技术”）· 质量检查标为“不正确”的不算已解决",
+kh_k5:"得分 = 10 × 自行解决的工单 ÷（已解决 + 转交）",ku_k5:"自行解决 / 已解决 + 转交",ks_k5:"来源（代替知识测试）：无需转交（“等待回复 / 等待技术”）即可解决的工单越多，分数越高",
+kh_k6:"得分 = 10 × 5 项检查的平均值（相当于每项 2 分）",ks_k6:"来源：工单数据和排班表",
+ka6_1:"1. 按排班工作 — 在本人班次内报告的工单",ka6_2:"2. 按时更新状态 — 未超过 SLA 仍停留在“已受理”",ka6_3:"3. 完整交接 — 已解决/已关闭的工单有永久方案",ka6_4:"4. 数据安全 — 系统暂无数据，暂给满分",ka6_5:"5. 沟通协调 — 有回复内容及回复时间的工单",
+k_min10:"数据较少（不足 10 个工单），分数可能尚不能反映真实表现",k_ev:"主管意见",k_evph:"对此项的意见（可选）",k_del:"删除全部意见",k_cmt:"意见",
+k_autoNote:"所有项目均根据每个人的全部工作自动计算（其负责的工单 + 排班表），主管无需填写分数，只能填写意见 · 可选择月份单独查看 · 点击卡片或行查看详情",
+k_month:"查看范围（留空 = 全部工作）"}};
+for(const l in KT3)Object.assign(T[l],KT3[l]);
+const AB=["k1","k2","k3","k4","k5"],SLA={urgent:10,high:20};
 const LOG_REQ=["reporter","channel","category","issue","priority","assignee","response","respondedAt"];
 const logOk=x=>LOG_REQ.every(k=>String(x[k]??"").trim())&&(!["done","closed"].includes(x.status)||String(x.resolution??"").trim());
 const isMe=(x,emp)=>names(x.assignee).some(n=>n.toLowerCase()===emp.toLowerCase());
-// KPI items 1–4 straight from the logged cases
+const isDone=x=>["done","closed"].includes(x.status);
+const rat=(base,ok)=>({a:base.filter(ok).length,b:base.length,bad:base.filter(x=>!ok(x))});
+const overSla=(x,now)=>{const st=new Date(x.reportedAt).getTime();return!isNaN(st)&&(now-st)/60000>(SLA[x.priority]||60)};
+// was the case reported during a shift this person was on? 09–18 day, 18–02 night (02 belongs to the day before), 02–09 standby
+function inShift(x,emp){
+  const d=new Date(x.reportedAt);if(isNaN(d))return false;
+  const h=d.getHours(),day=new Date(d.getFullYear(),d.getMonth(),d.getDate());let slot;
+  if(h>=9&&h<18)slot=0;else if(h>=18)slot=1;else if(h<2){slot=1;day.setDate(day.getDate()-1)}else slot=2;
+  return names(shOf(day)[slot]).some(n=>n.toLowerCase()===emp.toLowerCase());
+}
 function kAuto(emp,month){
   const ts=emp?items.filter(x=>!x.kpiExclude&&(!month||String(x.reportedAt||"").startsWith(month))&&isMe(x,emp)):[];
   const now=Date.now(),r={};
-  const qa=ts.filter(x=>x.qa==="pass"||x.qa==="fail");r.k1={a:qa.filter(x=>x.qa==="pass").length,b:qa.length,bad:qa.filter(x=>x.qa==="fail")};
+  r.k1=rat(ts.filter(x=>x.status!=="wait"),x=>isDone(x)&&x.qa!=="fail");
   const sl=[],late=[];
   for(const x of ts){const st=new Date(x.reportedAt).getTime();if(isNaN(st))continue;const lim=SLA[x.priority]||60;
     if(x.respondedAt){const d=(new Date(x.respondedAt).getTime()-st)/60000;sl.push(x);if(!(d>=0&&d<=lim))late.push(x)}
     else if((now-st)/60000>lim){sl.push(x);late.push(x)}}
   r.k2={a:sl.length-late.length,b:sl.length,bad:late};
-  const te=ts.filter(x=>Array.isArray(x.teach)&&x.teach.some(Boolean)),tb=te.filter(x=>x.teach.filter(Boolean).length<5);r.k3={a:te.length-tb.length,b:te.length,bad:tb};
-  const lg=ts.filter(x=>x.status!=="new"),lb=lg.filter(x=>!logOk(x));r.k4={a:lg.length-lb.length,b:lg.length,bad:lb};
+  r.k3=rat(ts.filter(x=>Array.isArray(x.teach)&&x.teach.some(Boolean)),x=>x.teach.filter(Boolean).length===5);
+  r.k4=rat(ts.filter(x=>x.status!=="new"),logOk);
+  r.k5=rat(ts.filter(x=>isDone(x)||x.status==="wait"),isDone);
+  const subs=[rat(ts.filter(x=>!isNaN(new Date(x.reportedAt))),x=>inShift(x,emp)),rat(ts,x=>!(x.status==="new"&&overSla(x,now))),
+    rat(ts.filter(isDone),x=>String(x.resolution??"").trim()),{a:1,b:1,bad:[],fixed:true},rat(ts.filter(x=>x.status!=="new"),x=>String(x.response??"").trim()&&x.respondedAt)];
+  const rs=subs.filter(s=>s.b>0).map(s=>s.a/s.b);
+  r.k6={subs,p:ts.length?10*rs.reduce((p,q)=>p+q,0)/rs.length:null};
   return r;
 }
 const kDoc=(emp,m)=>kpis.find(x=>String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase()&&x.month===(m||"ALL"));
-// whole workload: items 5–6 use the average of what was entered month by month
-function kManual(emp,m){
-  if(m){const d=kDoc(emp,m);return d&&d.v}
-  const ds=kpis.filter(x=>x.month!=="ALL"&&x.v&&String(x.employee||"").trim().toLowerCase()===String(emp||"").toLowerCase());
-  const s5=ds.map(x=>num(x.v.k5)).filter(x=>x!=null),s6=ds.filter(x=>Array.isArray(x.v.k6)).map(x=>2*x.v.k6.filter(Boolean).length);
-  const avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:null;
-  return{k5:avg(s5)??"",k6p:avg(s6),n5:s5.length,n6:s6.length};
-}
-function kVals(emp,month,man){const a=kAuto(emp,month),v={k5:man?man.k5:"",k6:man?man.k6:null,k6p:man&&man.k6p!=null?man.k6p:null};for(const k of AB){v[k+"a"]=a[k].a;v[k+"b"]=a[k].b}return{a,v}}
+function kVals(emp,month){const a=kAuto(emp,month),v={k6p:a.k6.p};for(const k of AB){v[k+"a"]=a[k].a;v[k+"b"]=a[k].b}return{a,v}}
 function kScore(v){const p=kPts(v),tot=kTotal(v);let got=0,max=0;KC.forEach((c,i)=>{if(p[i]!=null){got+=p[i];max+=c.w}});return{p,tot,got:trunc2(got),max,pct:tot!=null?tot:max?trunc2(got/max*100):null,miss:KC.map((c,i)=>p[i]==null?i+1:0).filter(Boolean).join(", ")}}
+const kCmts=d=>d&&d.ev?KC.filter(c=>String(d.ev[c.k]||"").trim()).length:0;
 $("kcrit").innerHTML=KC.map(c=>`<fieldset class="kc"><legend><span data-t="kc_${c.k}"></span><span class="pts" id="kp_${c.k}"></span></legend>
-  ${c.t==="ab"?`<div class="auto full"><span class="atag" data-t="k_autoTag"></span><b id="ka_${c.k}"></b><span data-t="ku_${c.k}"></span></div><div class="codes full" id="kq_${c.k}"></div>`
-   :c.t==="pct"?`<label id="kin_k5"><span data-t="kl_k5"></span><input type="number" min="0" max="100" step="0.01" inputmode="decimal" name="k5"></label>`
-   :`<div class="chk" id="kin_k6">${[1,2,3,4,5].map(n=>`<label><input type="checkbox" name="k6"><span data-t="kr6_${n}"></span></label>`).join("")}</div>`}
-  ${c.t!=="ab"?`<p class="hint warn" id="km_${c.k}" hidden></p>`:""}<p class="hint" data-t="kh_${c.k}"></p><p class="hint" data-t="ks_${c.k}"></p>
+  <div class="auto full"><span class="atag" data-t="k_autoTag"></span><b id="ka_${c.k}"></b>${c.t==="ab"?`<span data-t="ku_${c.k}"></span>`:""}</div>
+  ${c.t==="ab"?`<div class="codes full" id="kq_${c.k}"></div>`:`<div class="full" id="k6s"></div>`}
+  <p class="hint" data-t="kh_${c.k}"></p><p class="hint" data-t="ks_${c.k}"></p>
   ${c.k==="k1"?`<p class="hint warn" id="kw1" hidden data-t="k_min10"></p>`:""}
-  <label class="full"><span data-t="k_ev"></span><input name="e_${c.k}" data-tp="k_evph"></label></fieldset>`).join("");
+  <label class="full"><span data-t="k_ev"></span><textarea name="e_${c.k}" rows="2" data-tp="k_evph"></textarea></label></fieldset>`).join("");
 $("kcrit").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openById(b.dataset.open)});
-function kFill(){const s=kf.status.value;kf.status.innerHTML=opts(KST,T[L].KST);kf.status.value=s||"draft"}
 function kPeople(){
   const all=[...Object.values(SH_DEF).flat(),...Object.values(shifts).flatMap(o=>SH_K.map(k=>typeof o[k]==="string"?o[k]:"")),...items.map(x=>x.assignee),...kpis.map(x=>x.employee)];
   $("kpeople").innerHTML=[...new Set(all.flatMap(names))].sort().map(n=>`<option value="${esc(n)}">`).join("");
 }
-function kRead(){const emp=kf.employee.value.trim(),m=kf.month.value.trim();return kVals(emp,m,m?{k5:kf.k5.value,k6:[...kf.querySelectorAll("[name=k6]")].map(x=>x.checked)}:kManual(emp,""))}
+const kCodes=r=>r.bad&&r.bad.length?`<span class="hint" style="grid-column:auto">${esc(t("k_check"))}</span>`+r.bad.slice(0,30).map(x=>`<button type="button" class="code" data-open="${esc(x._id)}">${esc(x.code||"?")}</button>`).join("")+(r.bad.length>30?` <span class="hint">+${r.bad.length-30}</span>`:""):r.b?"":`<span class="hint">${esc(t("k_noData"))}</span>`;
 function kCalc(){
-  const{a,v}=kRead(),s=kScore(v),b=band(s.pct);
+  const{a,v}=kVals(kf.employee.value.trim(),kf.month.value.trim()),s=kScore(v),b=band(s.pct);
   KC.forEach((c,i)=>{$("kp_"+c.k).textContent=`${s.p[i]==null?"–":trunc2(s.p[i]).toFixed(2)} / ${c.w}`;
-    if(c.t!=="ab")return;const r=a[c.k];$("ka_"+c.k).textContent=`${r.a} / ${r.b}`;
-    $("kq_"+c.k).innerHTML=r.bad.length?`<span class="hint" style="grid-column:auto">${esc(t("k_check"))}</span>`+r.bad.map(x=>`<button type="button" class="code" data-open="${esc(x._id)}">${esc(x.code||"?")}</button>`).join(""):r.b?"":`<span class="hint">${esc(t("k_noData"))}</span>`});
+    if(c.t==="ab"){const r=a[c.k];$("ka_"+c.k).textContent=`${r.a} / ${r.b}`;$("kq_"+c.k).innerHTML=kCodes(r);return}
+    $("ka_"+c.k).textContent=s.p[i]==null?"–":`${trunc2(s.p[i]).toFixed(2)} / 10`;
+    $("k6s").innerHTML=a.k6.subs.map((r,j)=>`<div class="k6r"><span>${esc(t("ka6_"+(j+1)))}</span><b>${r.fixed?"✓":`${r.a} / ${r.b}`}</b></div>${r.bad.length?`<div class="codes">${kCodes(r)}</div>`:""}`).join("")});
   $("ktot").textContent=f2(s.pct);$("ktmax").textContent="/ 100";
   $("kband").className="band b"+b;$("kband").textContent=b?t("kb_"+b):t("k_missing",{list:s.miss});$("kres").textContent=b?t("kr_"+b):"";
   $("kguide").textContent=[s.tot==null&&s.max?t("k_partial",{got:f2(s.got),max:s.max,list:s.miss}):"",b===5?t("k_low1"):b===6?t("k_low2"):""].filter(Boolean).join(" · ");
   $("kw1").hidden=!(a.k1.b<10);
-  const whole=!kf.month.value.trim();$("kin_k5").hidden=$("kin_k6").hidden=whole;$("km_k5").hidden=$("km_k6").hidden=!whole;
-  if(whole){const mm=kManual(kf.employee.value.trim(),"");$("km_k5").textContent=mm.n5?t("k_avgOf",{n:mm.n5,v:f2(num(mm.k5))+"%"}):t("k_noMonthly");$("km_k6").textContent=mm.n6?t("k_avgOf",{n:mm.n6,v:f2(mm.k6p)+" / 10"}):t("k_noMonthly")}
-  const na=kf.notifiedAt.value;$("kdue").textContent=/^\d{4}-\d\d-\d\d$/.test(na)?t("k_due",{d:addWd(na,5).toLocaleDateString(T[L].loc,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}):"";
 }
-kf.addEventListener("input",kCalc);
-function kLoadManual(x){
-  const v=(x&&x.v)||{},ev=(x&&x.ev)||{};
-  kf.evaluator.value=x?x.evaluator||"":"";kf.status.value=x&&KST.includes(x.status)?x.status:"draft";
-  for(const c of KC)kf["e_"+c.k].value=ev[c.k]||"";
-  kf.k5.value=v.k5??"";kf.querySelectorAll("[name=k6]").forEach((cb,i)=>cb.checked=!!(Array.isArray(v.k6)&&v.k6[i]));
-  kf.notifiedAt.value=x?x.notifiedAt||"":"";kf.review.value=x?x.review||"":"";
-  $("kdel").hidden=!x||!canWrite;$("kdel").textContent=t("k_del");
-}
+function kLoadManual(x){const ev=(x&&x.ev)||{};for(const c of KC)kf["e_"+c.k].value=ev[c.k]||"";$("kdel").hidden=!x||!canWrite;$("kdel").textContent=t("k_del")}
 function kOpen(emp,month){
-  kf.reset();kFill();$("kmsg").textContent="";kPeople();
+  kf.reset();$("kmsg").textContent="";kPeople();
   emp=emp||kWho||"";if(month==null)month=kMon;
   kEd=kDoc(emp,month)||null;$("ktitle").textContent=t("k_win");
   kf.employee.value=emp;kf.month.value=month;kLoadManual(kEd);
-  for(const el of kf.elements)if(el.name)el.disabled=!canWrite;$("ksave").hidden=!canWrite;
+  for(const el of kf.elements)if(el.name&&el.name.startsWith("e_"))el.disabled=!canWrite;$("ksave").hidden=!canWrite;
   kCalc();$("kdlg").showModal();
 }
-["employee","month"].forEach(n=>kf[n].addEventListener("change",()=>{kEd=kDoc(kf.employee.value.trim(),kf.month.value.trim())||null;kLoadManual(kEd);kCalc()}));
+["employee","month"].forEach(n=>{kf[n].addEventListener("input",kCalc);kf[n].addEventListener("change",()=>{kEd=kDoc(kf.employee.value.trim(),kf.month.value.trim())||null;kLoadManual(kEd);kCalc()})});
 $("kcancel").addEventListener("click",()=>$("kdlg").close());
 kf.addEventListener("submit",async e=>{
   e.preventDefault();if(!db){$("kmsg").textContent=t("m_noDb");return}
-  const emp=kf.employee.value.trim(),m=kf.month.value.trim(),{v}=kRead(),auto={};for(const k of AB){auto[k+"a"]=v[k+"a"];auto[k+"b"]=v[k+"b"]}
+  const emp=kf.employee.value.trim(),m=kf.month.value.trim(),{v}=kVals(emp,m);
   const ev={};for(const c of KC)ev[c.k]=kf["e_"+c.k].value.trim();
-  const d={employee:emp,month:m||"ALL",evaluator:kf.evaluator.value.trim(),status:kf.status.value,v:m?{k5:num(v.k5)??"",k6:v.k6}:{},auto,ev,notifiedAt:kf.notifiedAt.value,review:kf.review.value.trim(),total:kTotal(v),score:kScore(v).pct,updatedAt:Date.now()};
+  const d={employee:emp,month:m||"ALL",ev,score:kScore(v).pct,updatedAt:Date.now()};
   kEd=kDoc(emp,m)||null;$("ksave").disabled=true;$("kmsg").textContent=t("m_saving");
   try{if(kEd)await db.doc("kpi/"+kEd._id).update(d);else{d.createdAt=Date.now();await db.collection("kpi").add(d)}$("kdlg").close()}
   catch(err){$("kmsg").textContent=t(err&&err.code==="invalid_argument"?"m_readonly":"m_saveFail")}
@@ -848,7 +860,7 @@ function kRows(){
   const map=new Map(),add=(emp,m)=>{emp=String(emp||"").trim();if(!emp||(kMon&&m!==kMon))return;const mm=kMon?m:"",k=mm+"|"+emp.toLowerCase();if(!map.has(k))map.set(k,{emp,month:mm})};
   for(const x of items)if(!x.kpiExclude)for(const n of names(x.assignee))add(n,String(x.reportedAt||"").slice(0,7));
   for(const d of kpis)add(d.employee,d.month==="ALL"?"":d.month);
-  return[...map.values()].map(r=>{const doc=kDoc(r.emp,r.month),{a,v}=kVals(r.emp,r.month,kManual(r.emp,r.month));return Object.assign(r,{doc,a,v},kScore(v))})
+  return[...map.values()].map(r=>{const doc=kDoc(r.emp,r.month),{a,v}=kVals(r.emp,r.month);return Object.assign(r,{doc,a,v},kScore(v))})
     .sort((x,y)=>x.emp.localeCompare(y.emp));
 }
 function renderKpi(){
@@ -856,38 +868,33 @@ function renderKpi(){
   if(kMon&&!months.includes(kMon))kMon="";
   const all=kErr||!db?[]:kRows(),emps=[...new Set(all.map(r=>r.emp))].sort();
   if(kWho&&!emps.includes(kWho))kWho="";
-  const list=all.filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon));
-  const latest=new Map();for(const r of list)if(!latest.has(r.emp))latest.set(r.emp,r);
-  const score=r=>`${f2(r.pct)}<small> / 100</small>`;
-  const sum=[...latest.values()].sort((x,y)=>x.emp.localeCompare(y.emp)).map(r=>{const b=band(r.pct);
-    return `<button type="button" class="ks b${b}" data-e="${esc(r.emp)}" data-m="${esc(r.month)}"><span class="nm">${esc(r.emp)} · ${esc(monL(r.month))}</span><b>${score(r)}</b><span class="band">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span><small>${esc(r.tot==null&&r.max?t("k_partial",{got:f2(r.got),max:r.max,list:r.miss}):b?t("kr_"+b):"")}</small></button>`}).join("");
+  const list=all.filter(r=>!kWho||r.emp===kWho);
+  const sum=list.map(r=>{const b=band(r.pct);
+    return `<button type="button" class="ks b${b}" data-e="${esc(r.emp)}" data-m="${esc(r.month)}"><span class="nm">${esc(r.emp)} · ${esc(monL(r.month))}</span><b>${f2(r.pct)}<small> / 100</small></b><span class="band">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span><small>${esc(r.tot==null&&r.max?t("k_partial",{got:f2(r.got),max:r.max,list:r.miss}):b?t("kr_"+b):"")}</small></button>`}).join("");
   const msg=kErr?t(kErr):!db?t(emptyKey==="e_none"?"loading":emptyKey):list.length?"":t("k_empty2");
-  const rows=list.map(r=>{const b=band(r.pct);
-    return `<tr data-e="${esc(r.emp)}" data-m="${esc(r.month)}" tabindex="0"><td class="id">${esc(monL(r.month))}</td><td>${esc(r.emp)}${r.doc&&r.doc.evaluator?`<div class="orig">${esc(t("k_by"))} ${esc(r.doc.evaluator)}</div>`:""}</td>${KC.map((c,i)=>`<td>${f2(r.p[i]==null?null:trunc2(r.p[i]))}${c.t==="ab"?`<div class="orig">${r.a[c.k].a}/${r.a[c.k].b}</div>`:""}</td>`).join("")}<td class="tot">${f2(r.pct)}${r.tot==null&&r.max?`<div class="orig">${f2(r.got)} / ${r.max}</div>`:""}</td><td><span class="band b${b}">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${esc(r.doc?tr(KST,"KST",r.doc.status):t("k_auto"))}</td></tr>`}).join("");
+  const rows=list.map(r=>{const b=band(r.pct),n=kCmts(r.doc);
+    return `<tr data-e="${esc(r.emp)}" data-m="${esc(r.month)}" tabindex="0"><td class="id">${esc(monL(r.month))}</td><td>${esc(r.emp)}</td>${KC.map((c,i)=>`<td>${f2(r.p[i]==null?null:trunc2(r.p[i]))}${c.t==="ab"?`<div class="orig">${r.a[c.k].a}/${r.a[c.k].b}</div>`:""}</td>`).join("")}<td class="tot">${f2(r.pct)}${r.tot==null&&r.max?`<div class="orig">${f2(r.got)} / ${r.max}</div>`:""}</td><td><span class="band b${b}">${esc(b?t("kb_"+b):t("k_missing",{list:r.miss}))}</span>${b?`<div class="orig">${esc(t("kr_"+b))}</div>`:""}</td><td>${n?n:"–"}</td></tr>`}).join("");
   const refOpen=!!$("v-kpi").querySelector(".ref[open]");
   const refRes=[1,2,3,4,5,6].map(n=>`<tr><td>${esc(n<6?RANGES[n-1]:t("k_below70"))}</td><td><span class="band b${n}">${esc(t("kb_"+n))}</span></td><td>${esc(t("kr_"+n))}</td></tr>`).join("");
   $("v-kpi").innerHTML=`<div class="kbar"><select id="kwho" aria-label="${esc(t("k_emp"))}"><option value="">${esc(t("sh_all"))}</option>${emps.map(e=>`<option value="${esc(e)}"${e===kWho?" selected":""}>${esc(e)}</option>`).join("")}</select>
     <select id="kmon" aria-label="${esc(t("k_month"))}"><option value="">${esc(t("k_allMonths"))}</option>${months.map(m=>`<option value="${m}"${m===kMon?" selected":""}>${esc(monL(m))}</option>`).join("")}</select>
-    ${downloads&&list.length?`<button class="btn" id="kcsv">${esc(t("csv"))}</button>`:""}
-    ${canWrite&&db&&!kErr?`<button class="add" id="kadd">${ico("plus")}<span>${esc(t("k_win"))}</span></button>`:""}</div>
+    ${downloads&&list.length?`<button class="btn" id="kcsv">${esc(t("csv"))}</button>`:""}</div>
     ${kErr||!db?"":`<p class="note" style="margin:0 0 12px">${esc(t("k_autoNote"))}</p>`}
     ${sum?`<div class="ksum">${sum}</div>`:""}
-    <div class="wrap"><table class="stack"><thead><tr><th>${esc(t("k_hMonth"))}</th><th>${esc(t("k_hEmp"))}</th>${KC.map(c=>`<th title="${esc(t("kc_"+c.k))}">${esc(t("kc_"+c.k).replace(/^(\d)\.\s.*\((\d+)\)$/,"$1 ($2)"))}</th>`).join("")}<th>${esc(t("k_hTot"))}</th><th>${esc(t("k_hRes"))}</th><th>${esc(t("k_status"))}</th></tr></thead>
+    <div class="wrap"><table class="stack"><thead><tr><th>${esc(t("k_hMonth"))}</th><th>${esc(t("k_hEmp"))}</th>${KC.map(c=>`<th title="${esc(t("kc_"+c.k))}">${esc(t("kc_"+c.k).replace(/^(\d)\.\s.*\((\d+)\)$/,"$1 ($2)"))}</th>`).join("")}<th>${esc(t("k_hTot"))}</th><th>${esc(t("k_hRes"))}</th><th>${esc(t("k_cmt"))}</th></tr></thead>
     <tbody>${rows}</tbody></table>${msg?`<div class="empty">${esc(msg)}</div>`:""}</div>
     <details class="box ref"${refOpen?" open":""}><summary>${esc(t("k_ref"))}</summary>
       <p>${esc(t("k_method"))}</p>
       <h4>${esc(t("k_refCrit"))}</h4>
-      <table class="stack"><thead><tr><th>${esc(t("k_hTopic"))}</th><th>${esc(t("k_hW"))}</th><th>${esc(t("k_hHow"))}</th></tr></thead><tbody>${KC.map(c=>`<tr><td>${esc(t("kc_"+c.k).replace(/\s*\(\d+\)$/,""))}</td><td>${c.w}</td><td>${esc(t("kh_"+c.k))}${c.k==="k6"?" — "+[1,2,3,4,5].map(n=>`(${n}) ${esc(t("kr6_"+n))}`).join(" "):""}</td></tr>`).join("")}</tbody></table>
+      <table class="stack"><thead><tr><th>${esc(t("k_hTopic"))}</th><th>${esc(t("k_hW"))}</th><th>${esc(t("k_hHow"))}</th></tr></thead><tbody>${KC.map(c=>`<tr><td>${esc(t("kc_"+c.k).replace(/\s*\(\d+\)$/,""))}</td><td>${c.w}</td><td>${esc(t("kh_"+c.k))} · ${esc(t("ks_"+c.k))}${c.k==="k6"?" — "+[1,2,3,4,5].map(n=>esc(t("ka6_"+n))).join(" "):""}</td></tr>`).join("")}</tbody></table>
       <p>${esc(t("k_excl"))}</p>
       <h4>${esc(t("k_refRes"))}</h4>
       <table class="stack"><thead><tr><th>${esc(t("k_hScore"))}</th><th>${esc(t("k_hRes"))}</th><th>${esc(t("k_hProb"))}</th></tr></thead><tbody>${refRes}</tbody></table>
       <p>${esc(t("k_round"))}</p>
       <h4>${esc(t("k_refLow"))}</h4><p>${esc(t("k_low1"))}</p><p>${esc(t("k_low2"))}</p>
-      <h4>${esc(t("k_refRev"))}</h4><p>${esc(t("k_rev"))}</p>
     </details>`;
 }
 $("v-kpi").addEventListener("click",e=>{
-  if(e.target.closest("#kadd")){kOpen();return}
   if(e.target.closest("#kcsv")){kCsv();return}
   const r=e.target.closest("[data-e][data-m]");if(r)kOpen(r.dataset.e,r.dataset.m);
 });
@@ -895,9 +902,9 @@ $("v-kpi").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-e]")
 $("v-kpi").addEventListener("change",e=>{if(e.target.id==="kwho")kWho=e.target.value;else if(e.target.id==="kmon")kMon=e.target.value;else return;const id=e.target.id;render();$(id).focus()});
 async function kCsv(){
   const cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const head=[t("k_hMonth"),t("k_hEmp"),t("k_evaluator"),...KC.map(c=>t("kc_"+c.k)),t("k_hTot"),t("k_hRes"),t("k_hProb"),t("k_status"),t("k_notified"),t("k_review")];
-  const rows=kRows().filter(r=>(!kWho||r.emp===kWho)&&(!kMon||r.month===kMon)).map(r=>{const b=band(r.pct),d=r.doc||{};
-    return [monL(r.month),r.emp,d.evaluator,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.pct==null?"":r.pct.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",r.doc?tr(KST,"KST",d.status):t("k_auto"),d.notifiedAt,d.review]});
+  const head=[t("k_hMonth"),t("k_hEmp"),...KC.map(c=>t("kc_"+c.k)),t("k_hTot"),t("k_hRes"),t("k_hProb"),...KC.map(c=>t("k_ev")+" "+c.k.slice(1))];
+  const rows=kRows().filter(r=>!kWho||r.emp===kWho).map(r=>{const b=band(r.pct),ev=(r.doc&&r.doc.ev)||{};
+    return [monL(r.month),r.emp,...r.p.map(v=>v==null?"":trunc2(v).toFixed(2)),r.pct==null?"":r.pct.toFixed(2),b?t("kb_"+b):t("k_missing",{list:r.miss}),b?t("kr_"+b):"",...KC.map(c=>ev[c.k])]});
   const csv="﻿"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
   try{await downloads.save({filename:`helpdesk-kpi-${ymd(new Date())}.csv`,data:new Blob([csv],{type:"text/csv"})})}catch(e){}
 }
